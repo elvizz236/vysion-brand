@@ -2,8 +2,10 @@ import { money } from "./shared.js?v=store1";
 
 const sessionKey = "vysion-admin-session";
 const loginPanel = document.querySelector("[data-login-panel]");
+const passwordPanel = document.querySelector("[data-password-panel]");
 const adminPanel = document.querySelector("[data-admin-panel]");
 const loginMessage = document.querySelector("[data-login-message]");
+const passwordMessage = document.querySelector("[data-password-message]");
 const signOutButton = document.querySelector("[data-sign-out]");
 let config;
 let session;
@@ -74,6 +76,7 @@ async function adminFetch(path, options = {}, retried = false) {
 
 function enterAdmin() {
   loginPanel.classList.add("is-hidden");
+  passwordPanel.classList.add("is-hidden");
   adminPanel.classList.remove("is-hidden");
   signOutButton.classList.remove("is-hidden");
 }
@@ -82,6 +85,7 @@ function leaveAdmin() {
   session = null;
   sessionStorage.removeItem(sessionKey);
   adminPanel.classList.add("is-hidden");
+  passwordPanel.classList.add("is-hidden");
   loginPanel.classList.remove("is-hidden");
   signOutButton.classList.add("is-hidden");
 }
@@ -344,6 +348,39 @@ document.querySelector("[data-login-form]").addEventListener("submit", async (ev
   }
 });
 
+document.querySelector("[data-password-form]").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const data = new FormData(form);
+  const password = data.get("password");
+  showMessage(passwordMessage, "Setting your password...");
+  try {
+    if (password !== data.get("passwordConfirmation")) {
+      throw new Error("The passwords do not match.");
+    }
+
+    const response = await fetch(`${config.supabaseUrl}/auth/v1/user`, {
+      method: "PUT",
+      headers: {
+        apikey: config.supabaseAnonKey,
+        Authorization: `Bearer ${session.access_token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ password }),
+    });
+    const result = await response.json();
+    if (!response.ok) {
+      throw new Error(result.msg || result.message || result.error_description || "Could not set your password.");
+    }
+
+    sessionStorage.setItem(sessionKey, JSON.stringify(session));
+    await startAdmin();
+    form.reset();
+  } catch (error) {
+    showMessage(passwordMessage, error.message);
+  }
+});
+
 document.querySelector("[data-sign-out]").addEventListener("click", leaveAdmin);
 document.querySelector("[data-new-product]").addEventListener("click", () => {
   clearProductForm();
@@ -520,6 +557,34 @@ document.querySelector("[name='slug']").addEventListener("input", (event) => {
 async function initialize() {
   try {
     await loadConfig();
+    const callback = new URLSearchParams(window.location.hash.slice(1));
+    const callbackError = callback.get("error_code");
+    if (callbackError) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      showMessage(
+        loginMessage,
+        callbackError === "otp_expired"
+          ? "This invitation link has expired. Ask the store owner to send a new one."
+          : callback.get("error_description") || "The invitation could not be verified.",
+      );
+      return;
+    }
+
+    const accessToken = callback.get("access_token");
+    const callbackType = callback.get("type");
+    if (accessToken && (callbackType === "invite" || callbackType === "recovery")) {
+      session = {
+        access_token: accessToken,
+        refresh_token: callback.get("refresh_token"),
+        expires_at: Number(callback.get("expires_at")) || Math.floor(Date.now() / 1000) + Number(callback.get("expires_in") || 3600),
+      };
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      loginPanel.classList.add("is-hidden");
+      passwordPanel.classList.remove("is-hidden");
+      showMessage(passwordMessage, "");
+      return;
+    }
+
     const saved = sessionStorage.getItem(sessionKey);
     if (saved) {
       session = JSON.parse(saved);

@@ -24,6 +24,17 @@
       </form>
     </section>
 
+    <section class="admin-login is-hidden" data-password-panel>
+      <p class="eyebrow">SECURE YOUR ACCOUNT</p>
+      <h1>Choose an admin password.</h1>
+      <form class="account-form" data-password-form>
+        <label>New password<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+        <label>Confirm password<input name="passwordConfirmation" type="password" autocomplete="new-password" minlength="8" required></label>
+        <button class="button button-dark" type="submit">Set password <span aria-hidden="true">&rarr;</span></button>
+        <p class="form-message" role="status" data-password-message></p>
+      </form>
+    </section>
+
     <section class="admin-shell is-hidden" data-admin-panel>
       <div class="admin-layout">
         <aside class="admin-sidebar">
