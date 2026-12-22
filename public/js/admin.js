@@ -572,7 +572,7 @@ async function initialize() {
 
     const accessToken = callback.get("access_token");
     const callbackType = callback.get("type");
-    if (accessToken && (callbackType === "invite" || callbackType === "recovery")) {
+    if (accessToken && ["invite", "recovery", "signup"].includes(callbackType)) {
       session = {
         access_token: accessToken,
         refresh_token: callback.get("refresh_token"),
