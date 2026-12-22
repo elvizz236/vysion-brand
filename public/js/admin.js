@@ -348,6 +348,36 @@ document.querySelector("[data-login-form]").addEventListener("submit", async (ev
   }
 });
 
+document.querySelector("[data-password-recovery]").addEventListener("click", async () => {
+  const emailInput = document.querySelector("[data-login-form] [name='email']");
+  const email = emailInput.value.trim();
+  if (!email || !emailInput.checkValidity()) {
+    showMessage(loginMessage, "Enter a valid admin email first.");
+    emailInput.focus();
+    return;
+  }
+
+  showMessage(loginMessage, "Requesting a password reset...");
+  try {
+    if (!config) await loadConfig();
+    const recoveryUrl = new URL("/auth/v1/recover", config.supabaseUrl);
+    recoveryUrl.searchParams.set("redirect_to", `${window.location.origin}/admin`);
+    const response = await fetch(recoveryUrl, {
+      method: "POST",
+      headers: { apikey: config.supabaseAnonKey, "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(result.msg || result.message || result.error_description || "Could not send a password reset email.");
+    }
+
+    showMessage(loginMessage, "If an account exists for that email, a password reset link will be sent.", true);
+  } catch (error) {
+    showMessage(loginMessage, error.message);
+  }
+});
+
 document.querySelector("[data-password-form]").addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
