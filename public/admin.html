@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Store admin — VYSION</title>
+  <link rel="stylesheet" href="/css/style.css?v=store1">
+</head>
+<body data-page="admin">
+  <header class="admin-header">
+    <div><a class="brand-mark admin-wordmark" href="/">VYSION</a><span class="admin-label">STORE ADMIN</span></div>
+    <div><a class="plain-button" href="/">View store</a><button class="plain-button is-hidden" type="button" data-sign-out>Sign out</button></div>
+  </header>
+  <main class="admin-page-shell">
+    <section class="admin-login" data-login-panel>
+      <p class="eyebrow">PRIVATE STORE ACCESS</p>
+      <h1>Sign in to manage VYSION.</h1>
+      <form class="account-form" data-login-form>
+        <label>Email<input name="email" type="email" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="button button-dark" type="submit">Sign in <span aria-hidden="true">&rarr;</span></button>
+        <p class="form-message" role="status" data-login-message></p>
+      </form>
+    </section>
+
+    <section class="admin-shell is-hidden" data-admin-panel>
+      <div class="admin-layout">
+        <aside class="admin-sidebar">
+          <p class="eyebrow">MANAGE STORE</p>
+          <nav class="admin-nav" aria-label="Admin sections">
+            <button class="is-active" type="button" data-tab="products">Products</button>
+            <button type="button" data-tab="orders">Orders</button>
+            <button type="button" data-tab="brand">Brand &amp; footer</button>
+          </nav>
+          <a class="admin-back-link" href="/shop">Open storefront <span aria-hidden="true">&rarr;</span></a>
+        </aside>
+
+        <div class="admin-content admin-main">
+          <section class="admin-view is-active" data-view="products">
+            <div class="admin-page-heading">
+              <div><p class="eyebrow">CATALOG</p><h1>Products</h1></div>
+              <button class="button button-dark" type="button" data-new-product>New product <span aria-hidden="true">+</span></button>
+            </div>
+            <form class="admin-panel admin-product-form" data-product-form>
+              <div class="panel-heading"><div><h2 data-product-form-title>New product</h2><p>Price is entered in US dollars. Inventory is reserved during checkout.</p></div></div>
+              <input name="id" type="hidden">
+              <div class="admin-form-grid">
+                <label>Name<input name="name" maxlength="120" required></label>
+                <label>URL slug<input name="slug" maxlength="140" required></label>
+                <label>Category<input name="category" maxlength="80"></label>
+                <label>Price (USD)<input name="price" type="number" min="0" step="0.01" required></label>
+                <label>Stock quantity<input name="stock" type="number" min="0" step="1" required></label>
+                <label>Sizes (comma separated)<input name="sizes" placeholder="S, M, L, XL"></label>
+                <label class="full-row">Description<textarea name="description" rows="3" maxlength="2000"></textarea></label>
+                <label class="full-row">Image URLs (comma separated)<input name="images" placeholder="/images/product.jpg"></label>
+                <label class="upload-field full-row">Upload a product image
+                  <input type="file" accept="image/png,image/jpeg,image/webp" data-product-upload>
+                          <small>JPG, PNG, or WebP. Uploaded images are stored in the store media bucket.</small>
+                </label>
+                <label class="checkbox-field"><span>Visible in shop</span><input name="active" type="checkbox" checked></label>
+              </div>
+              <div class="form-actions">
+                <button class="button button-dark" type="submit">Save product <span aria-hidden="true">&rarr;</span></button>
+                <button class="plain-button is-hidden" type="button" data-cancel-edit>Cancel edit</button>
+              </div>
+              <p class="form-message" role="status" data-product-message></p>
+            </form>
+            <div class="admin-panel">
+              <div class="panel-heading"><div><h2>Store catalog</h2><p>Archived products are hidden from shoppers but remain in order history.</p></div></div>
+              <div class="admin-table-wrap">
+                <table class="admin-table"><thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead><tbody data-product-rows></tbody></table>
+              </div>
+              <p class="form-message" role="status" data-catalog-message></p>
+            </div>
+          </section>
+
+          <section class="admin-view" data-view="orders">
+            <div class="admin-page-heading"><div><p class="eyebrow">FULFILMENT</p><h1>Orders</h1></div></div>
+            <div class="admin-panel">
+              <div class="panel-heading"><div><h2>Recent orders</h2><p>Payments are confirmed by PayPal. Up to 100 recent orders are shown.</p></div></div>
+              <div class="admin-table-wrap">
+                <table class="admin-table"><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Date</th></tr></thead><tbody data-order-rows></tbody></table>
+              </div>
+              <p class="form-message" role="status" data-orders-message></p>
+            </div>
+          </section>
+
+          <section class="admin-view" data-view="brand">
+            <div class="admin-page-heading"><div><p class="eyebrow">PRESENTATION</p><h1>Brand &amp; footer</h1></div></div>
+            <form class="admin-panel brand-settings-form" data-settings-form>
+              <section class="admin-panel brand-panel">
+                <div class="panel-heading"><div><h2>Shop banner</h2><p>Drag the preview to reposition the image, adjust zoom, and review before saving.</p></div></div>
+                <div class="settings-grid">
+                  <label class="full-row">Image URL<input name="banner" type="text" placeholder="https://... or /images/banner.jpg"></label>
+                  <label class="upload-field full-row">Upload banner image<input type="file" accept="image/png,image/jpeg,image/webp" data-image-upload="banner"></label>
+                  <label>Zoom <span data-scale-label="banner">100%</span><input name="bannerScale" type="range" min="100" max="300" step="1"></label>
+                  <label>Image fit<select name="bannerFit"><option value="cover">Cover and crop</option><option value="contain">Fit whole image</option></select></label>
+                  <label>Banner height<select name="bannerHeight"><option value="standard">Standard banner</option><option value="screen">Full-screen hero</option></select></label>
+                  <label>Horizontal position <span data-position-label="banner-x"></span><input name="bannerX" type="range" min="0" max="100" step="1"></label>
+                  <label>Vertical position <span data-position-label="banner-y"></span><input name="bannerY" type="range" min="0" max="100" step="1"></label>
+                </div>
+                <div class="banner-preview" data-preview="banner" aria-label="Drag to adjust the banner crop"><img src="/images/campaign-shop.png" alt="Shop banner preview"></div>
+              </section>
+
+              <section class="admin-panel brand-panel">
+                <div class="panel-heading"><div><h2>Entry screen image</h2><p>Drag the preview to reposition. “Fill screen” covers the full home screen.</p></div></div>
+                <div class="settings-grid">
+                  <label class="full-row">Image URL<input name="entryBanner" type="text" placeholder="https://... or /images/campaign-entry.png"></label>
+                  <label class="upload-field full-row">Upload entry image<input type="file" accept="image/png,image/jpeg,image/webp" data-image-upload="entryBanner"></label>
+                  <label>Zoom <span data-scale-label="entryBanner">100%</span><input name="entryBannerScale" type="range" min="100" max="300" step="1"></label>
+                  <label>Image fit<select name="entryBannerFit"><option value="cover">Cover full screen</option><option value="contain">Fit whole image</option></select></label>
+                  <label>Horizontal position <span data-position-label="entry-x"></span><input name="entryX" type="range" min="0" max="100" step="1"></label>
+                  <label>Vertical position <span data-position-label="entry-y"></span><input name="entryY" type="range" min="0" max="100" step="1"></label>
+                </div>
+                <div class="banner-preview entry-banner-preview" data-preview="entryBanner" aria-label="Drag to adjust the entry screen crop"><img src="/images/campaign-entry.png" alt="Entry screen preview"></div>
+              </section>
+
+              <section class="admin-panel brand-panel">
+                <div class="panel-heading"><div><h2>Social links &amp; footer</h2><p>Only links you enter will appear in the storefront footer.</p></div></div>
+                <div class="settings-grid">
+                  <label>Instagram<input name="socialInstagram" type="url" placeholder="https://instagram.com/..."></label>
+                  <label>TikTok<input name="socialTikTok" type="url" placeholder="https://tiktok.com/@..."></label>
+                  <label>Facebook<input name="socialFacebook" type="url" placeholder="https://facebook.com/..."></label>
+                  <label>X<input name="socialX" type="url" placeholder="https://x.com/..."></label>
+                  <label>YouTube<input name="socialYouTube" type="url" placeholder="https://youtube.com/..."></label>
+                  <label>Footer message<input name="footerText" maxlength="120"></label>
+                  <label>Shipping fee (USD)<input name="shippingFee" type="number" min="0" max="1000" step="0.01" required></label>
+                  <label>Logo image URL<input name="logo" type="text" placeholder="Optional image URL"></label>
+                  <label>Header logo position<select name="logoPosition"><option value="left">Left</option><option value="center">Center</option></select></label>
+                </div>
+              </section>
+
+              <div class="form-actions"><button class="button button-dark" type="submit">Save storefront settings <span aria-hidden="true">&rarr;</span></button></div>
+              <p class="form-message" role="status" data-settings-message></p>
+            </form>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/js/admin.js?v=store1"></script>
+</body>
+</html>

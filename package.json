@@ -1,0 +1,15 @@
+{
+  "name": "vysion-store",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "import:legacy": "node scripts/import-legacy-store.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.0"
+  }
+}

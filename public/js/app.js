@@ -1,149 +1,121 @@
-import { escapeHtml, initializeShared, money } from "./shared.js?v=static1";
-
-const products = [
-  {
-    id: "polo-leopard",
-    slug: "vysion-leopard-polo",
-    name: "Leopard Panel Polo",
-    category: "Tops",
-    description: "A sharp short-sleeve polo with a deep wine leopard panel, VYSION shoulder tape and embroidered chest mark.",
-    price: 88,
-    sizes: ["S", "M", "L", "XL"],
-    images: ["/images/1000067940.jpg"],
-  },
-  {
-    id: "polo-crest",
-    slug: "vysion-crest-polo",
-    name: "Crest Panel Polo",
-    category: "Tops",
-    description: "Clean white performance jersey framed by a rich burgundy cross and the VYSION four-point crest.",
-    price: 84,
-    sizes: ["S", "M", "L", "XL"],
-    images: ["/images/1000067941.jpg", "/images/1000067943.jpg"],
-  },
-  {
-    id: "polo-after-dark",
-    slug: "vysion-after-dark-polo",
-    name: "After Dark Polo",
-    category: "Tops",
-    description: "A black-on-wine statement polo with a tonal crest and signature VYSION chest graphic.",
-    price: 86,
-    sizes: ["S", "M", "L", "XL"],
-    images: ["/images/1000067942.jpg"],
-  },
-  {
-    id: "beanie-knit",
-    slug: "vysion-knit-beanie",
-    name: "Knit Crest Beanie",
-    category: "Accessories",
-    description: "A soft rib-knit beanie in black and wine, finished with a raised VYSION crest.",
-    price: 42,
-    sizes: ["One size"],
-    images: ["/images/1000067944.jpg"],
-  },
-  {
-    id: "beanie-panel",
-    slug: "vysion-panel-beanie",
-    name: "Panel Knit Beanie",
-    category: "Accessories",
-    description: "A close-fitting black knit cap with fine burgundy seam detailing and embroidered branding.",
-    price: 42,
-    sizes: ["One size"],
-    images: ["/images/1000067945.jpg"],
-  },
-  {
-    id: "skull-cap",
-    slug: "vysion-pace-cap",
-    name: "Pace Skull Cap",
-    category: "Accessories",
-    description: "A lightweight white and burgundy cap with a clean four-point crest and tailored fit.",
-    price: 38,
-    sizes: ["One size"],
-    images: ["/images/1000067946.jpg"],
-  },
-  {
-    id: "track-hoodie",
-    slug: "vysion-track-hoodie",
-    name: "Track Zip Hoodie",
-    category: "Layers",
-    description: "A substantial heather-grey zip hoodie, detailed with a deep wine VYSION sleeve stripe.",
-    price: 128,
-    sizes: ["S", "M", "L", "XL"],
-    images: ["/images/1000067948.jpg"],
-  },
-  {
-    id: "polo-cross",
-    slug: "vysion-cross-polo",
-    name: "Cross Crest Polo",
-    category: "Tops",
-    description: "An athletic white polo with burgundy cross-panel construction and embroidered crest details.",
-    price: 84,
-    sizes: ["S", "M", "L", "XL"],
-    images: ["/images/1000067943.jpg"],
-  },
-];
+import { escapeHtml, initializeShared, money } from "./shared.js?v=store1";
 
 const imageTag = (src, alt, className = "") =>
   `<img class="${className}" src="${escapeHtml(src)}" alt="${escapeHtml(alt)}">`;
 
-function renderShop() {
-  const grid = document.querySelector("[data-product-grid]");
-  if (!grid) return;
-  const orderedProducts = [...products].sort((left, right) =>
-    left.category.localeCompare(right.category) || left.name.localeCompare(right.name),
-  );
-  grid.innerHTML = orderedProducts.map((product) => `
-    <a class="product-card" href="/product?slug=${encodeURIComponent(product.slug)}">
-      <div class="product-card-image">
-        ${imageTag(product.images[0], product.name)}
-        <span class="product-category">${escapeHtml(product.category)}</span>
-      </div>
-      <div class="product-card-copy"><span>${escapeHtml(product.name)}</span><span>${money.format(product.price)}</span></div>
-      <p class="product-size-note">${escapeHtml(product.sizes.join(" / "))}</p>
-    </a>
-  `).join("");
+async function getProducts() {
+  const response = await fetch("/api/products");
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.error || "The collection is temporarily unavailable.");
+  if (!Array.isArray(result.products)) throw new Error("The collection response was invalid.");
+  return result.products;
 }
 
-function renderProduct() {
+async function renderShop() {
+  const grid = document.querySelector("[data-product-grid]");
+  if (!grid) return;
+  try {
+    const products = await getProducts();
+    const orderedProducts = [...products].sort((left, right) =>
+      left.category.localeCompare(right.category) || left.name.localeCompare(right.name),
+    );
+    if (!orderedProducts.length) {
+      grid.innerHTML = '<p class="empty-state">The collection is being prepared. Please check back soon.</p>';
+      return;
+    }
+    grid.innerHTML = orderedProducts.map((product) => `
+      <a class="product-card${product.stock < 1 ? " is-sold-out" : ""}" href="/product?slug=${encodeURIComponent(product.slug)}">
+        <div class="product-card-image">
+          ${imageTag(product.images[0] || "/window.svg", product.name)}
+          <span class="product-category">${escapeHtml(product.category)}</span>
+          ${product.stock < 1 ? '<span class="product-stock-label">Sold out</span>' : ""}
+        </div>
+        <div class="product-card-copy"><span>${escapeHtml(product.name)}</span><span>${money.format(product.price_cents / 100)}</span></div>
+        <p class="product-size-note">${escapeHtml((product.sizes || []).join(" / "))}</p>
+      </a>
+    `).join("");
+  } catch (error) {
+    grid.innerHTML = `<p class="empty-state">${escapeHtml(error.message)}</p>`;
+  }
+}
+
+async function renderProduct() {
   const container = document.querySelector("[data-product-detail]");
   if (!container) return;
   const slug = new URL(location.href).searchParams.get("slug");
-  const product = products.find((entry) => entry.slug === slug || entry.id === slug);
-  if (!product) {
-    container.innerHTML = '<p class="empty-state">Choose a piece from the collection to see its details.<br><a class="text-link" href="/shop">Explore the collection &rarr;</a></p>';
-    return;
-  }
+  try {
+    const products = await getProducts();
+    const product = products.find((entry) => entry.slug === slug || entry.id === slug);
+    if (!product) {
+      container.innerHTML = '<p class="empty-state">This piece is not currently available.<br><a class="text-link" href="/shop">Explore the collection &rarr;</a></p>';
+      return;
+    }
 
-  document.title = `${product.name} — VYSION`;
-  document.querySelector("[data-breadcrumb]").textContent = product.name;
-  container.innerHTML = `
-    <div class="product-gallery">
-      ${product.images.map((image, index) => `<div class="detail-image">${imageTag(image, `${product.name}${index ? `, view ${index + 1}` : ""}`)}</div>`).join("")}
-    </div>
-    <section class="product-info">
-      <p class="eyebrow">${escapeHtml(product.category)} / VYSION 01</p>
-      <h1>${escapeHtml(product.name)}</h1>
-      <p class="product-price">${money.format(product.price)} <small>USD</small></p>
-      <p class="product-description">${escapeHtml(product.description)}</p>
-      <div class="size-label"><span>Available sizes</span><span>Collection 01</span></div>
-      <div class="size-options" role="group" aria-label="Choose a size">
-        ${product.sizes.map((size, index) => `<button class="size-option${index === 0 ? " selected" : ""}" type="button" aria-pressed="${index === 0}" data-size>${escapeHtml(size)}</button>`).join("")}
+    document.title = `${product.name} — VYSION`;
+    document.querySelector("[data-breadcrumb]").textContent = product.name;
+    const soldOut = product.stock < 1;
+    container.innerHTML = `
+      <div class="product-gallery">
+        ${(product.images || []).map((image, index) => `<div class="detail-image">${imageTag(image, `${product.name}${index ? `, view ${index + 1}` : ""}`)}</div>`).join("")}
       </div>
-      <button class="add-button" type="button" disabled><span>Preview only</span><span>${money.format(product.price)}</span></button>
-      <p class="product-note">This collection preview does not accept orders.</p>
-    </section>
-  `;
-  container.querySelectorAll("[data-size]").forEach((button) => {
-    button.addEventListener("click", () => {
-      container.querySelectorAll("[data-size]").forEach((option) => {
-        const active = option === button;
-        option.classList.toggle("selected", active);
-        option.setAttribute("aria-pressed", String(active));
+      <section class="product-info">
+        <p class="eyebrow">${escapeHtml(product.category)} / VYSION 01</p>
+        <h1>${escapeHtml(product.name)}</h1>
+        <p class="product-price">${money.format(product.price_cents / 100)} <small>USD</small></p>
+        <p class="product-description">${escapeHtml(product.description)}</p>
+        <div class="size-label"><span>Available sizes</span><span>Collection 01</span></div>
+        <div class="size-options" role="group" aria-label="Choose a size">
+          ${(product.sizes || []).map((size, index) => `<button class="size-option${index === 0 ? " selected" : ""}" type="button" aria-pressed="${index === 0}" data-size>${escapeHtml(size)}</button>`).join("")}
+        </div>
+        <button class="add-button" type="button" data-buy${soldOut || !product.sizes?.length ? " disabled" : ""}>
+          <span>${soldOut ? "Sold out" : "Continue to PayPal"}</span><span>${money.format(product.price_cents / 100)}</span>
+        </button>
+        <p class="product-note" data-product-message>${new URL(location.href).searchParams.get("checkout") === "cancelled" ? "Checkout was cancelled. You have not been charged." : soldOut ? "This piece is currently out of stock." : "You’ll complete payment securely with PayPal."}</p>
+      </section>
+    `;
+
+    let selectedSize = product.sizes?.[0] || "";
+    container.querySelectorAll("[data-size]").forEach((button) => {
+      button.addEventListener("click", () => {
+        selectedSize = button.textContent;
+        container.querySelectorAll("[data-size]").forEach((option) => {
+          const active = option === button;
+          option.classList.toggle("selected", active);
+          option.setAttribute("aria-pressed", String(active));
+        });
       });
     });
-  });
+
+    const buyButton = container.querySelector("[data-buy]");
+    if (buyButton && !soldOut) {
+      buyButton.addEventListener("click", async () => {
+        const message = container.querySelector("[data-product-message]");
+        buyButton.disabled = true;
+        message.textContent = "Preparing secure checkout...";
+        try {
+          const response = await fetch("/api/checkout", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ productId: product.id, size: selectedSize, quantity: 1 }),
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(result.error || "Checkout could not be started.");
+          const approvalUrl = new URL(result.url);
+          if (approvalUrl.protocol !== "https:" || !["www.paypal.com", "www.sandbox.paypal.com"].includes(approvalUrl.hostname)) {
+            throw new Error("The PayPal checkout link was invalid.");
+          }
+          location.assign(approvalUrl.href);
+        } catch (error) {
+          message.textContent = error.message;
+          buyButton.disabled = false;
+        }
+      });
+    }
+  } catch (error) {
+    container.innerHTML = `<p class="empty-state">${escapeHtml(error.message)}</p>`;
+  }
 }
 
-initializeShared();
-if (document.body.dataset.page === "shop") renderShop();
-if (document.body.dataset.page === "product") renderProduct();
+await initializeShared();
+if (document.body.dataset.page === "shop") await renderShop();
+if (document.body.dataset.page === "product") await renderProduct();
