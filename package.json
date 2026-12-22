@@ -1,0 +1,17 @@
+{
+  "name": "vysion-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VYSION storefront with a framework-free frontend and Node.js backend",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "isomorphic-dompurify": "^4.10.0"
+  }
+}
