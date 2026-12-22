@@ -1,4 +1,4 @@
-import { escapeHtml, initializeShared, money } from "./shared.js?v=store1";
+import { escapeHtml, initializeShared, money } from "./shared.js?v=store2";
 
 const imageTag = (src, alt, className = "") =>
   `<img class="${className}" src="${escapeHtml(src)}" alt="${escapeHtml(alt)}">`;
