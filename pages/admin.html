@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard &mdash; VYSION</title>
+  <link rel="stylesheet" href="/css/style.css?v=6">
+</head>
+<body data-page="admin">
+  <header class="admin-header">
+    <a class="admin-wordmark brand-mark" href="/shop">VYSION</a>
+    <div><span class="admin-label">STUDIO / ADMIN</span><button type="button" class="plain-button" data-logout>Sign out</button></div>
+  </header>
+  <main class="admin-layout">
+    <aside class="admin-sidebar">
+      <p class="eyebrow">MANAGE STORE</p>
+      <nav class="admin-nav" aria-label="Dashboard sections">
+        <button class="is-active" type="button" data-admin-view="overview">Overview</button>
+        <button type="button" data-admin-view="products">Products</button>
+        <button type="button" data-admin-view="orders">Orders</button>
+        <button type="button" data-admin-view="brand">Brand settings</button>
+        <button type="button" data-admin-view="analytics">Analytics</button>
+      </nav>
+      <a class="admin-back-link" href="/shop">View storefront <span aria-hidden="true">&rarr;</span></a>
+    </aside>
+    <div class="admin-main">
+      <section class="admin-view is-active" data-admin-panel="overview">
+        <div class="admin-page-heading"><div><p class="eyebrow">YOUR STORE / OVERVIEW</p><h1>Good to see you.</h1></div><span data-admin-date></span></div>
+        <div class="metric-grid" data-overview-metrics><p class="loading-note">Loading live store data...</p></div>
+        <div class="admin-overview-bottom">
+          <div class="admin-panel"><div class="panel-heading"><h2>Top products</h2><button class="text-button" type="button" data-admin-go="analytics">View analytics &rarr;</button></div><div data-overview-top-products></div></div>
+          <div class="admin-panel"><div class="panel-heading"><h2>Recent orders</h2><button class="text-button" type="button" data-admin-go="orders">All orders &rarr;</button></div><div data-overview-orders></div></div>
+        </div>
+      </section>
+      <section class="admin-view" data-admin-panel="products">
+        <div class="admin-page-heading"><div><p class="eyebrow">CATALOG / INVENTORY</p><h1>Products</h1></div><button class="button button-dark" type="button" data-new-product>New product <span aria-hidden="true">+</span></button></div>
+        <section class="admin-panel category-manager">
+          <div class="panel-heading"><div><h2>Product categories</h2><p>Add categories to organize your catalog and choose them when editing a product.</p></div></div>
+          <form class="category-manager-form" data-category-form>
+            <label for="new-category-name">New category</label>
+            <input id="new-category-name" name="name" maxlength="40" required placeholder="e.g. Outerwear">
+            <button type="submit" class="button button-dark">Add category <span aria-hidden="true">+</span></button>
+          </form>
+          <ul class="category-list" data-category-list aria-label="Available product categories"></ul>
+          <p class="form-message" data-category-message aria-live="polite"></p>
+        </section>
+        <div class="admin-panel"><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Sizes</th><th>State</th><th></th></tr></thead><tbody data-product-table></tbody></table></div></div>
+        <div class="admin-panel product-editor is-hidden" data-product-editor>
+          <div class="panel-heading"><h2 data-product-editor-title>New product</h2><button class="text-button" type="button" data-cancel-product>Close</button></div>
+          <form data-product-form class="admin-form-grid">
+            <input type="hidden" name="id">
+            <label>Product name<input name="name" required maxlength="120"></label>
+            <label>Category<select name="category" required data-product-category><option value="">Select a category</option></select></label>
+            <label>Description<textarea name="description" rows="3" required maxlength="2500"></textarea></label>
+            <div class="form-row"><label>Price (USD)<input name="price" type="number" min="0.01" step="0.01" required></label><label>Stock<input name="stock" type="number" min="0" step="1" required></label></div>
+            <label>Sizes <small>Separate sizes with commas</small><input name="sizes" required placeholder="S, M, L, XL"></label>
+            <label>Image paths <small>Separate paths with commas, or select files below</small><input name="images" placeholder="/images/1000067940.jpg"></label>
+            <label class="upload-field">Add product images<input name="files" type="file" accept=".jpg,.jpeg,.png,.webp" multiple></label>
+            <div data-upload-previews class="upload-preview-row"></div>
+            <p class="form-message full-row" data-product-message></p>
+            <div class="form-actions full-row"><button class="button button-dark" type="submit">Save product</button><button class="plain-button" type="button" data-cancel-product>Cancel</button></div>
+          </form>
+        </div>
+      </section>
+      <section class="admin-view" data-admin-panel="orders">
+        <div class="admin-page-heading"><div><p class="eyebrow">FULFILMENT / PAYMENTS</p><h1>Orders</h1></div></div>
+        <div class="admin-panel"><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Order</th><th>Placed</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr></thead><tbody data-orders-table></tbody></table></div></div>
+      </section>
+      <section class="admin-view" data-admin-panel="brand">
+        <div class="admin-page-heading"><div><p class="eyebrow">IDENTITY / EXPERIENCE</p><h1>Brand settings</h1></div></div>
+        <form class="brand-settings-form" data-brand-form>
+          <section class="admin-panel brand-panel"><div class="panel-heading"><div><h2>Logo</h2><p>Changes appear across the storefront, checkout and order confirmation.</p></div></div>
+            <div class="logo-preview" data-logo-preview>VYSION</div>
+            <div class="entry-logo-preview" data-entry-logo-preview><span>VYSION</span><small>ENTRY SCREEN PREVIEW</small></div>
+            <div class="settings-grid">
+              <label>Upload or replace logo<input name="logoFile" type="file" accept=".png,.svg,.jpg,.jpeg,.webp"></label>
+              <label>Position<select name="logoPosition"><option value="center">Center</option><option value="left">Left</option></select></label>
+              <label>Header size &mdash; desktop <span data-size-value="headerDesktopSize"></span><input name="headerDesktopSize" type="range" min="40" max="320" step="1"></label>
+              <label>Header size &mdash; mobile <span data-size-value="headerMobileSize"></span><input name="headerMobileSize" type="range" min="32" max="240" step="1"></label>
+              <label>Entry screen size &mdash; desktop <span data-size-value="entryDesktopSize"></span><input name="entryDesktopSize" type="range" min="60" max="480" step="1"></label>
+              <label>Entry screen size &mdash; mobile <span data-size-value="entryMobileSize"></span><input name="entryMobileSize" type="range" min="48" max="360" step="1"></label>
+            </div>
+            <button type="button" class="text-button remove-logo" data-remove-logo>Remove uploaded logo</button>
+          </section>
+          <section class="admin-panel brand-panel"><div class="panel-heading"><div><h2>Storefront</h2><p>Choose a separate image for the entry screen and shop hero, then set your delivery fee.</p></div></div>
+            <div class="settings-grid">
+              <label>Shop hero image<input name="bannerFile" type="file" accept=".jpg,.jpeg,.png,.webp"></label>
+              <label>Entry screen image<input name="entryBannerFile" type="file" accept=".jpg,.jpeg,.png,.webp"></label>
+              <label>Entry screen size <span data-size-value="entryBannerScale"></span><input name="entryBannerScale" type="range" min="100" max="200" step="1"></label>
+              <label>Shop hero size <span data-size-value="bannerScale"></span><input name="bannerScale" type="range" min="100" max="200" step="1"></label>
+              <label>Entry screen fit<select name="entryBannerFit"><option value="cover">Full screen / cover</option><option value="contain">Fit whole image</option><option value="fill">Stretch to fill</option></select></label>
+              <label>Shop hero fit<select name="bannerFit"><option value="cover">Full screen / cover</option><option value="contain">Fit whole image</option><option value="fill">Stretch to fill</option></select></label>
+              <label>Entry screen position<select name="entryBannerPosition"><option value="center">Center</option><option value="top">Top</option><option value="bottom">Bottom</option><option value="left">Left</option><option value="right">Right</option></select></label>
+              <label>Shop hero position<select name="bannerPosition"><option value="center">Center</option><option value="top">Top</option><option value="bottom">Bottom</option><option value="left">Left</option><option value="right">Right</option></select></label>
+              <label>Shipping fee (USD)<input name="shippingFee" type="number" min="0" max="500" step="0.01" required></label>
+            </div>
+            <div class="settings-grid">
+              <div><p class="eyebrow">SHOP HERO PREVIEW</p><div class="banner-preview" data-banner-preview><img src="/images/banner.jpg" alt="Current shop hero image"></div></div>
+              <div><p class="eyebrow">ENTRY SCREEN PREVIEW</p><div class="banner-preview" data-entry-banner-preview><img src="/images/1000067941.jpg" alt="Current entry screen image"></div></div>
+            </div>
+          </section>
+          <section class="admin-panel brand-panel">
+            <div class="panel-heading"><div><h2>Footer</h2><p>Add your store message and social links. Leave a link blank to hide it.</p></div></div>
+            <div class="settings-grid">
+              <label>Footer message<input name="footerText" type="text" maxlength="120" placeholder="Made for what comes next."></label>
+              <label>Instagram<input name="socialInstagram" type="url" placeholder="https://instagram.com/yourbrand"></label>
+              <label>TikTok<input name="socialTikTok" type="url" placeholder="https://tiktok.com/@yourbrand"></label>
+              <label>X / Twitter<input name="socialX" type="url" placeholder="https://x.com/yourbrand"></label>
+              <label>Facebook<input name="socialFacebook" type="url" placeholder="https://facebook.com/yourbrand"></label>
+              <label>YouTube<input name="socialYouTube" type="url" placeholder="https://youtube.com/@yourbrand"></label>
+            </div>
+          </section>
+          <p class="form-message" data-brand-message></p>
+          <button type="submit" class="button button-dark">Save brand settings</button>
+        </form>
+      </section>
+      <section class="admin-view" data-admin-panel="analytics">
+        <div class="admin-page-heading"><div><p class="eyebrow">STOREFRONT / PERFORMANCE</p><h1>Analytics</h1></div>
+          <label class="range-select">Period<select data-analytics-days><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></label>
+        </div>
+        <div class="metric-grid" data-analytics-metrics></div>
+        <div class="chart-grid">
+          <div class="admin-panel chart-panel"><div class="panel-heading"><h2>Visits &amp; product views</h2><span>Daily activity</span></div><div class="chart-wrap" data-line-chart></div></div>
+          <div class="admin-panel chart-panel"><div class="panel-heading"><h2>Orders &amp; revenue</h2><span>Daily orders</span></div><div class="chart-wrap" data-bar-chart></div></div>
+        </div>
+        <div class="admin-panel"><div class="panel-heading"><h2>Top products</h2><span>Measured from store activity</span></div><div data-analytics-top-products></div></div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/js/admin.js?v=6"></script>
+</body>
+</html>
