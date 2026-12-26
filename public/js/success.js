@@ -1,4 +1,4 @@
-import { initializeShared } from "./shared.js?v=store4";
+import { initializeShared } from "./shared.js?v=store5";
 
 const statusMessage = document.querySelector("[data-payment-status]");
 const retryButton = document.querySelector("[data-retry-capture]");
