@@ -83,7 +83,7 @@ async function renderProduct() {
           </div>
         </section>
         <button class="add-button" type="button" data-buy${soldOut || needsNgnPrice || !product.sizes?.length ? " disabled" : ""}>
-          <span>${soldOut ? "Sold out" : needsNgnPrice ? "Price update required" : "Continue to Paystack"}</span><span>${formatMoney(product.price_cents / 100, product.price_currency || "USD")}</span>
+          <span>${soldOut ? "Sold out" : needsNgnPrice ? "Price update required" : "Continue to Checkout"}</span><span>${formatMoney(product.price_cents / 100, product.price_currency || "USD")}</span>
         </button>
         <p class="product-note" data-product-message>${soldOut ? "This piece is currently out of stock." : needsNgnPrice ? "This item still has its old USD price. The store owner must set its new NGN price before checkout." : "Secure payment powered by Paystack. Delivery is already included in the price."}</p>
       </section>
