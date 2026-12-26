@@ -10,7 +10,7 @@
   --header-logo-mobile: 112px;
   --entry-logo-desktop: 250px;
   --entry-logo-mobile: 190px;
-  font-family: "Inter", Arial, Helvetica, sans-serif;
+  font-family: "Sora Variable", "Sora", Arial, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -466,9 +466,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .product-info .product-note{margin-top:12px;font-size:9px;line-height:1.6}
 @media(max-width:680px){.checkout-contact-card{padding:17px}.checkout-contact-fields{grid-template-columns:1fr;gap:12px}.checkout-contact-fields .checkout-address-field,.checkout-delivery-caption{grid-column:auto}}
 
-:root{font-family:"Inter",Arial,Helvetica,sans-serif}
-html,body,button,input,textarea,select{font-family:"Inter",Arial,Helvetica,sans-serif}
-.brand-mark,.entry-logo-preview,h1,h2,h3,.product-price,.product-card-copy,.add-button,.button,.plain-button,.admin-nav button{font-family:"Inter",Arial,Helvetica,sans-serif}
+:root{font-family:"Sora Variable","Sora",Arial,sans-serif}
+html,body,button,input,textarea,select{font-family:"Sora Variable","Sora",Arial,sans-serif}
+.brand-mark,.entry-logo-preview,h1,h2,h3,.product-price,.product-card-copy,.add-button,.button,.plain-button,.admin-nav button{font-family:"Sora Variable","Sora",Arial,sans-serif}
 .product-info h1{font-size:clamp(25px,3vw,34px);font-weight:600;letter-spacing:-.055em;text-transform:uppercase}
 .product-price{font-size:clamp(27px,3vw,34px);font-weight:900;letter-spacing:-.065em}
 .product-info .add-button{font-size:clamp(20px,2.5vw,30px);font-weight:900;letter-spacing:-.055em;text-transform:uppercase}
@@ -489,3 +489,21 @@ html,body,button,input,textarea,select{font-family:"Inter",Arial,Helvetica,sans-
 .product-image-fields .upload-field{padding:11px;border:1px dashed #aaa;background:#fff}
 .product-image-fields small{color:var(--muted);font-size:10px;line-height:1.6}
 @media(max-width:680px){.product-image-manager{grid-template-columns:1fr}.product-preview-stage,.product-preview-stage img{min-height:210px;height:210px}}
+
+
+/* VYSION white canvas, Sora typography and soft rounded controls */
+:root{--paper:#fff;--paper-deep:#fff;--ink:#111;--muted:#777;--line:#e8e8e8;font-family:"Sora Variable","Sora",Arial,sans-serif}
+html,body{background:#fff!important}
+body,button,input,textarea,select{font-family:"Sora Variable","Sora",Arial,sans-serif}
+.site-header,.checkout-header,.admin-header,.admin-sidebar,.admin-panel,.metric-card,.cart-summary,.checkout-summary,.checkout-contact-card,.entry-story,.footer-dark{background:#fff}
+.product-card-image,.detail-image,.cart-row img,.checkout-item img,.admin-product-row img,.table-product img,.upload-preview-row img{background:#fff}
+.product-card-image.has-transparent-product-bg,.detail-image.has-transparent-product-bg{background:transparent!important}
+.product-card-image.has-transparent-product-bg img,.detail-image.has-transparent-product-bg img{mix-blend-mode:multiply}
+.product-image-manager,.product-preview-stage{background:#fff}
+.product-image-manager{border-color:#e8e8e8}
+.button,.add-button,.size-option,.product-preview-switch button,.checkout-contact-fields input,.product-image-fields input:not([type=file]),.category-manager-form input,.admin-login input,.settings-grid input:not([type=file]),.range-select select,.status-select{border-radius:7px}
+.button-dark,.add-button{border-radius:8px}
+.product-preview-switch{overflow:hidden;border-radius:8px}
+.product-preview-switch button+button{border-left:1px solid #222}
+.product-info .add-button{border-radius:8px}
+.product-category{background:rgb(255 255 255 / 94%)}
