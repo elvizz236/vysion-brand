@@ -10,7 +10,7 @@
   --header-logo-mobile: 112px;
   --entry-logo-desktop: 250px;
   --entry-logo-mobile: 190px;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Inter", Arial, Helvetica, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -465,3 +465,28 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .product-info .add-button span:last-child{font-size:12px;font-weight:600;letter-spacing:0}
 .product-info .product-note{margin-top:12px;font-size:9px;line-height:1.6}
 @media(max-width:680px){.checkout-contact-card{padding:17px}.checkout-contact-fields{grid-template-columns:1fr;gap:12px}.checkout-contact-fields .checkout-address-field,.checkout-delivery-caption{grid-column:auto}}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{font-family:"Inter",Arial,Helvetica,sans-serif}
+html,body,button,input,textarea,select{font-family:"Inter",Arial,Helvetica,sans-serif}
+.brand-mark,.entry-logo-preview,h1,h2,h3,.product-price,.product-card-copy,.add-button,.button,.plain-button,.admin-nav button{font-family:"Inter",Arial,Helvetica,sans-serif}
+.product-info h1{font-size:clamp(25px,3vw,34px);font-weight:600;letter-spacing:-.055em;text-transform:uppercase}
+.product-price{font-size:clamp(27px,3vw,34px);font-weight:900;letter-spacing:-.065em}
+.product-info .add-button{font-size:clamp(20px,2.5vw,30px);font-weight:900;letter-spacing:-.055em;text-transform:uppercase}
+.checkout-contact-heading h2{font-weight:800;letter-spacing:-.055em}
+.product-image-manager{display:grid;grid-template-columns:minmax(220px,.85fr) minmax(0,1.15fr);gap:22px;align-items:start;margin-top:8px;padding:18px;border:1px solid var(--line);background:#f7f6f3}
+.product-image-preview .eyebrow{margin:0 0 10px}
+.product-preview-stage{position:relative;display:grid;min-height:250px;place-items:center;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.product-preview-stage img{display:none;width:100%;height:250px;object-fit:contain}
+.product-preview-stage img.is-visible{display:block}
+.product-preview-stage span{color:var(--muted);font-size:11px}
+.product-preview-switch{display:grid;grid-template-columns:1fr 1fr;margin-top:9px;border:1px solid #222}
+.product-preview-switch button{min-height:38px;border:0;background:transparent;color:#222;font-size:10px;font-weight:700;text-transform:uppercase;cursor:pointer}
+.product-preview-switch button+button{border-left:1px solid #222}
+.product-preview-switch button.is-active{background:#111;color:#fff}
+.product-image-fields{display:grid;gap:12px}
+.product-image-fields label{display:grid;gap:7px;font-size:10px;font-weight:700}
+.product-image-fields input:not([type=file]){min-height:42px;padding:0 11px;border:1px solid var(--line);background:#fff;font-size:11px}
+.product-image-fields .upload-field{padding:11px;border:1px dashed #aaa;background:#fff}
+.product-image-fields small{color:var(--muted);font-size:10px;line-height:1.6}
+@media(max-width:680px){.product-image-manager{grid-template-columns:1fr}.product-preview-stage,.product-preview-stage img{min-height:210px;height:210px}}
