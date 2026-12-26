@@ -214,7 +214,7 @@ async function loadSettings() {
     const result = await adminFetch("/api/admin/settings");
     settings = result.settings;
     const form = document.querySelector("[data-settings-form]");
-    for (const key of ["banner", "entryBanner", "bannerFit", "bannerHeight", "entryBannerFit", "footerText", "logo", "logoPosition", "shippingFee",
+    for (const key of ["banner", "entryBanner", "bannerFit", "bannerHeight", "entryBannerFit", "footerText", "logo", "logoPosition", 
       "socialFacebook", "socialInstagram", "socialTikTok", "socialX", "socialYouTube"]) {
       if (form.elements.namedItem(key)) form.elements.namedItem(key).value = settings[key] || "";
     }
@@ -559,7 +559,7 @@ document.querySelector("[data-settings-form]").addEventListener("submit", async 
   const form = event.currentTarget;
   const data = new FormData(form);
   const payload = {};
-  for (const key of ["banner", "bannerFit", "bannerHeight", "entryBanner", "entryBannerFit", "footerText", "logo", "logoPosition", "shippingFee",
+  for (const key of ["banner", "bannerFit", "bannerHeight", "entryBanner", "entryBannerFit", "footerText", "logo", "logoPosition", 
     "socialFacebook", "socialInstagram", "socialTikTok", "socialX", "socialYouTube"]) {
     payload[key] = String(data.get(key) || "").trim();
   }
