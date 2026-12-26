@@ -1,4 +1,4 @@
-import { formatMoney, money } from "./public/js/shared.js?v=store4";
+import { formatMoney, money } from "./public/js/shared.js?v=store5";
 
 const sessionKey = "vysion-admin-session";
 const loginPanel = document.querySelector("[data-login-panel]");
