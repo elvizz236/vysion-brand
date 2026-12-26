@@ -1,30 +1,29 @@
-import { initializeShared } from "./shared.js?v=store1";
+import { initializeShared } from "./shared.js?v=store4";
 
 const statusMessage = document.querySelector("[data-payment-status]");
 const retryButton = document.querySelector("[data-retry-capture]");
 const heading = document.querySelector("[data-order-heading]");
-const paypalOrderId = new URL(location.href).searchParams.get("token");
+const params = new URL(location.href).searchParams;
+const reference = params.get("reference") || params.get("trxref");
 
 async function confirmPayment() {
-  if (!paypalOrderId) {
-    statusMessage.textContent = "We couldn’t find the PayPal order reference. Check your PayPal activity before trying again.";
+  if (!reference) {
+    statusMessage.textContent = "We couldn’t find your Paystack payment reference. If you completed payment, contact the store with your receipt.";
     retryButton.classList.add("is-hidden");
     return;
   }
   retryButton.disabled = true;
-  statusMessage.textContent = "Confirming your PayPal payment. Please keep this page open for a moment.";
+  statusMessage.textContent = "Verifying your Paystack payment securely. Please keep this page open.";
   try {
-    const response = await fetch("/api/paypal/capture", {
+    const response = await fetch("/api/paystack/verify", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ paypalOrderId }),
+      body: JSON.stringify({ reference }),
     });
     const result = await response.json().catch(() => ({}));
-    if (!response.ok || result.paid !== true) {
-      throw new Error(result.error || "PayPal has not confirmed the payment yet.");
-    }
+    if (!response.ok || result.paid !== true) throw new Error(result.error || "Paystack has not confirmed this payment yet.");
     heading.textContent = "Thank you for your order.";
-    statusMessage.textContent = "Your PayPal payment is confirmed. Keep the PayPal receipt for your records.";
+    statusMessage.textContent = "Your Paystack payment is confirmed. Keep your payment receipt for your records.";
     retryButton.classList.add("is-hidden");
   } catch (error) {
     statusMessage.textContent = error.message;
@@ -33,7 +32,6 @@ async function confirmPayment() {
     retryButton.disabled = false;
   }
 }
-
 retryButton.addEventListener("click", confirmPayment);
 await initializeShared();
 await confirmPayment();
