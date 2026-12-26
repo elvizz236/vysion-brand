@@ -30,7 +30,6 @@ alter table public.orders add column if not exists reserved_until timestamptz no
 create unique index if not exists orders_paystack_reference_unique on public.orders(paystack_reference) where paystack_reference is not null;
 create unique index if not exists orders_paystack_transaction_id_unique on public.orders(paystack_transaction_id) where paystack_transaction_id is not null;
 alter table public.orders alter column currency set default 'NGN';
-update public.store_settings set value='' where key='shippingFee';
 alter table public.products enable row level security;
 alter table public.store_settings enable row level security;
 alter table public.orders enable row level security;
