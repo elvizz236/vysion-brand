@@ -1,4 +1,4 @@
-import { escapeHtml, initializeShared, money } from "./shared.js?v=store2";
+import { escapeHtml, initializeShared, money } from "./shared.js?v=store4";
 
 const imageTag = (src, alt, className = "") =>
   `<img class="${className}" src="${escapeHtml(src)}" alt="${escapeHtml(alt)}">`;
@@ -25,7 +25,7 @@ async function renderShop() {
     }
     grid.innerHTML = orderedProducts.map((product) => `
       <a class="product-card${product.stock < 1 ? " is-sold-out" : ""}" href="/product?slug=${encodeURIComponent(product.slug)}">
-        <div class="product-card-image">
+        <div class="product-card-image${product.transparent_bg ? " has-transparent-product-bg" : ""}">
           ${imageTag(product.images[0] || "/window.svg", product.name)}
           <span class="product-category">${escapeHtml(product.category)}</span>
           ${product.stock < 1 ? '<span class="product-stock-label">Sold out</span>' : ""}
@@ -56,7 +56,7 @@ async function renderProduct() {
     const soldOut = product.stock < 1;
     container.innerHTML = `
       <div class="product-gallery">
-        ${(product.images || []).map((image, index) => `<div class="detail-image">${imageTag(image, `${product.name}${index ? `, view ${index + 1}` : ""}`)}</div>`).join("")}
+        ${(product.images || []).map((image, index) => `<div class="detail-image${product.transparent_bg ? " has-transparent-product-bg" : ""}">${imageTag(image, `${product.name}${index ? `, view ${index + 1}` : ""}`)}</div>`).join("")}
       </div>
       <section class="product-info">
         <p class="eyebrow">${escapeHtml(product.category)} / VYSION 01</p>
@@ -67,10 +67,19 @@ async function renderProduct() {
         <div class="size-options" role="group" aria-label="Choose a size">
           ${(product.sizes || []).map((size, index) => `<button class="size-option${index === 0 ? " selected" : ""}" type="button" aria-pressed="${index === 0}" data-size>${escapeHtml(size)}</button>`).join("")}
         </div>
+        <div class="checkout-contact-fields">
+          <label>Email for your payment receipt<input data-checkout-email type="email" autocomplete="email" required></label>
+          <label>Full name<input data-checkout-name type="text" autocomplete="name" maxlength="120" required></label>
+          <label>Phone number<input data-checkout-phone type="tel" autocomplete="tel" required></label>
+          <label class="checkout-address-field">Delivery address<input data-checkout-address type="text" autocomplete="street-address" maxlength="240" required></label>
+          <label>City<input data-checkout-city type="text" autocomplete="address-level2" maxlength="80" required></label>
+          <label>State<input data-checkout-state type="text" autocomplete="address-level1" maxlength="80" required></label>
+          <p>Nigeria delivery only.</p>
+        </div>
         <button class="add-button" type="button" data-buy${soldOut || !product.sizes?.length ? " disabled" : ""}>
-          <span>${soldOut ? "Sold out" : "Continue to PayPal"}</span><span>${money.format(product.price_cents / 100)}</span>
+          <span>${soldOut ? "Sold out" : "Continue to Paystack"}</span><span>${money.format(product.price_cents / 100)}</span>
         </button>
-        <p class="product-note" data-product-message>${new URL(location.href).searchParams.get("checkout") === "cancelled" ? "Checkout was cancelled. You have not been charged." : soldOut ? "This piece is currently out of stock." : "You’ll complete payment securely with PayPal."}</p>
+        <p class="product-note" data-product-message>${soldOut ? "This piece is currently out of stock." : "You’ll complete payment securely with Paystack."}</p>
       </section>
     `;
 
@@ -90,21 +99,34 @@ async function renderProduct() {
     if (buyButton && !soldOut) {
       buyButton.addEventListener("click", async () => {
         const message = container.querySelector("[data-product-message]");
+        const email = container.querySelector("[data-checkout-email]");
+        const fields = [...container.querySelectorAll(".checkout-contact-fields input")];
+        if (!fields.every((field) => field.reportValidity())) return;
         buyButton.disabled = true;
         message.textContent = "Preparing secure checkout...";
         try {
           const response = await fetch("/api/checkout", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ productId: product.id, size: selectedSize, quantity: 1 }),
+            body: JSON.stringify({
+              productId: product.id,
+              size: selectedSize,
+              quantity: 1,
+              email: email.value,
+              customerName: container.querySelector("[data-checkout-name]").value,
+              phone: container.querySelector("[data-checkout-phone]").value,
+              address: container.querySelector("[data-checkout-address]").value,
+              city: container.querySelector("[data-checkout-city]").value,
+              state: container.querySelector("[data-checkout-state]").value,
+            }),
           });
           const result = await response.json().catch(() => ({}));
           if (!response.ok) throw new Error(result.error || "Checkout could not be started.");
-          const approvalUrl = new URL(result.url);
-          if (approvalUrl.protocol !== "https:" || !["www.paypal.com", "www.sandbox.paypal.com"].includes(approvalUrl.hostname)) {
-            throw new Error("The PayPal checkout link was invalid.");
+          const checkoutUrl = new URL(result.url);
+          if (checkoutUrl.protocol !== "https:" || checkoutUrl.hostname !== "checkout.paystack.com") {
+            throw new Error("The Paystack checkout link was invalid.");
           }
-          location.assign(approvalUrl.href);
+          location.assign(checkoutUrl.href);
         } catch (error) {
           message.textContent = error.message;
           buyButton.disabled = false;
