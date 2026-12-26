@@ -1,5 +1,5 @@
 export function formatMoney(amount, currency = "NGN") {
-  const code = currency === "USD" ? "USD" : "NGN";
+  const code = String(currency).toUpperCase() === "USD" ? "USD" : "NGN";
   return new Intl.NumberFormat(code === "NGN" ? "en-NG" : "en-US", { style: "currency", currency: code }).format(amount);
 }
 export const money = { format: (amount) => formatMoney(amount, "NGN") };
