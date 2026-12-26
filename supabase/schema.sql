@@ -12,7 +12,7 @@ create table if not exists public.orders (
   id uuid primary key, email text, customer text, items jsonb not null default '[]'::jsonb,
   subtotal_cents integer not null default 0, shipping_cents integer not null default 0,
   total_cents integer not null default 0, currency text not null default 'NGN',
-  status text not null default 'pending', paypal_order_id text unique, paypal_capture_id text,
+  status text not null default 'pending',
   paystack_reference text unique, paystack_transaction_id text unique, shipping_details jsonb,
   stock_reserved boolean not null default false,
   reserved_until timestamptz not null default (now() + interval '3 hours'),
