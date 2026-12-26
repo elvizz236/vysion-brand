@@ -180,6 +180,7 @@ function editProduct(product) {
   form.elements.namedItem("sizes").value = (product.sizes || []).join(", ");
   form.elements.namedItem("frontImage").value = (product.images || [])[0] || "";\n  form.elements.namedItem("backImage").value = (product.images || [])[1] || "";\n  updateProductImagePreview();
   form.elements.namedItem("active").checked = product.active;
+  form.elements.namedItem("transparent_bg").checked = product.transparent_bg !== false;
   document.querySelector("[data-product-form-title]").textContent = `Edit ${product.name}`;
   document.querySelector("[data-cancel-edit]").classList.remove("is-hidden");
   form.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -202,6 +203,7 @@ function clearProductForm() {
   form.reset();
   form.elements.namedItem("id").value = "";
   form.elements.namedItem("active").checked = true;
+  form.elements.namedItem("transparent_bg").checked = true;
   form.elements.namedItem("slug").dataset.touched = "false";
   document.querySelector("[data-product-form-title]").textContent = "New product";\n  updateProductImagePreview();
   document.querySelector("[data-cancel-edit]").classList.add("is-hidden");
@@ -442,6 +444,7 @@ document.querySelector("[data-product-form]").addEventListener("submit", async (
     sizes: String(data.get("sizes") || "").split(",").map((value) => value.trim()).filter(Boolean),
     images: [String(data.get("frontImage") || "").trim(), String(data.get("backImage") || "").trim()].filter(Boolean),
     active: form.elements.namedItem("active").checked,
+    transparent_bg: form.elements.namedItem("transparent_bg").checked,
   };
   const message = document.querySelector("[data-product-message]");
   try {
