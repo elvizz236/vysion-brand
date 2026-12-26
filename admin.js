@@ -178,7 +178,7 @@ function editProduct(product) {
   form.elements.namedItem("price").value = (product.price_cents / 100).toFixed(2);
   showMessage(document.querySelector("[data-product-message]"), product.price_currency === "USD" ? "This legacy price is in USD. Enter its new price in NGN before saving." : "Enter the product price in NGN.");
   form.elements.namedItem("sizes").value = (product.sizes || []).join(", ");
-  form.elements.namedItem("images").value = (product.images || []).join(", ");
+  form.elements.namedItem("frontImage").value = (product.images || [])[0] || "";\n  form.elements.namedItem("backImage").value = (product.images || [])[1] || "";\n  updateProductImagePreview();
   form.elements.namedItem("active").checked = product.active;
   document.querySelector("[data-product-form-title]").textContent = `Edit ${product.name}`;
   document.querySelector("[data-cancel-edit]").classList.remove("is-hidden");
@@ -203,7 +203,7 @@ function clearProductForm() {
   form.elements.namedItem("id").value = "";
   form.elements.namedItem("active").checked = true;
   form.elements.namedItem("slug").dataset.touched = "false";
-  document.querySelector("[data-product-form-title]").textContent = "New product";
+  document.querySelector("[data-product-form-title]").textContent = "New product";\n  updateProductImagePreview();
   document.querySelector("[data-cancel-edit]").classList.add("is-hidden");
   showMessage(document.querySelector("[data-product-message]"), "");
 }
@@ -440,7 +440,7 @@ document.querySelector("[data-product-form]").addEventListener("submit", async (
     price_currency: "NGN",
     stock: Number(data.get("stock")),
     sizes: String(data.get("sizes") || "").split(",").map((value) => value.trim()).filter(Boolean),
-    images: String(data.get("images") || "").split(",").map((value) => value.trim()).filter(Boolean),
+    images: [String(data.get("frontImage") || "").trim(), String(data.get("backImage") || "").trim()].filter(Boolean),
     active: form.elements.namedItem("active").checked,
   };
   const message = document.querySelector("[data-product-message]");
@@ -457,32 +457,43 @@ document.querySelector("[data-product-form]").addEventListener("submit", async (
   }
 });
 
-document.querySelector("[data-product-upload]").addEventListener("change", async (event) => {
-  const input = event.currentTarget;
-  const file = input.files?.[0];
-  if (!file) return;
-  const message = document.querySelector("[data-product-message]");
-  try {
-    const result = await adminFetch("/api/admin/upload-url", {
-      method: "POST",
-      body: JSON.stringify({ contentType: file.type, size: file.size }),
-    });
-    const upload = await fetch(result.signedUrl, {
-      method: "PUT",
-      headers: { "Content-Type": file.type },
-      body: file,
-    });
-    if (!upload.ok) throw new Error("Image upload failed. Try a smaller JPG, PNG, or WebP.");
-    const images = document.querySelector("[name='images']");
-    images.value = [images.value, result.publicUrl].filter(Boolean).join(", ");
-    showMessage(message, "Image uploaded. Save the product to keep it.", true);
-  } catch (error) {
-    showMessage(message, error.message);
-  } finally {
-    input.value = "";
-  }
-});
-
+function updateProductImagePreview() {
+  const form = document.querySelector("[data-product-form]");
+  const side = document.querySelector("[data-preview-side].is-active")?.dataset.previewSide || "front";
+  const url = form.elements.namedItem(side === "front" ? "frontImage" : "backImage").value.trim();
+  const image = document.querySelector("[data-product-preview-image]");
+  const empty = document.querySelector("[data-product-preview-empty]");
+  image.src = url;
+  image.classList.toggle("is-visible", Boolean(url));
+  empty.classList.toggle("is-hidden", Boolean(url));
+}
+for (const sideButton of document.querySelectorAll("[data-preview-side]")) {
+  sideButton.addEventListener("click", () => {
+    document.querySelectorAll("[data-preview-side]").forEach((button) => button.classList.toggle("is-active", button === sideButton));
+    updateProductImagePreview();
+  });
+}
+for (const fieldName of ["frontImage", "backImage"]) {
+  document.querySelector(`[name="${fieldName}"]`).addEventListener("input", updateProductImagePreview);
+}
+for (const input of document.querySelectorAll("[data-product-upload]")) {
+  input.addEventListener("change", async (event) => {
+    const file = event.currentTarget.files?.[0];
+    if (!file) return;
+    const side = event.currentTarget.dataset.productUpload;
+    const message = document.querySelector("[data-product-message]");
+    try {
+      const result = await adminFetch("/api/admin/upload-url", { method: "POST", body: JSON.stringify({ contentType: file.type, size: file.size }) });
+      const upload = await fetch(result.signedUrl, { method: "PUT", headers: { "Content-Type": file.type }, body: file });
+      if (!upload.ok) throw new Error("Image upload failed. Try a smaller JPG, PNG, or WebP.");
+      document.querySelector(`[name="${side}Image"]`).value = result.publicUrl;
+      document.querySelector(`[data-preview-side="${side}"]`).click();
+      updateProductImagePreview();
+      showMessage(message, `${side === "front" ? "Front" : "Back"} image uploaded. Save the product to keep it.`, true);
+    } catch (error) { showMessage(message, error.message); }
+    finally { event.currentTarget.value = ""; }
+  });
+}
 for (const name of ["banner", "entryBanner"]) {
   const prefix = name === "banner" ? "banner" : "entryBanner";
   const form = document.querySelector("[data-settings-form]");
