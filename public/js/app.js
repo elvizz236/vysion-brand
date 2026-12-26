@@ -27,11 +27,12 @@ async function renderShop() {
       <a class="product-card${product.stock < 1 ? " is-sold-out" : ""}" href="/product?slug=${encodeURIComponent(product.slug)}">
         <div class="product-card-image${product.transparent_bg ? " has-transparent-product-bg" : ""}">
           ${imageTag(product.images[0] || "/window.svg", product.name)}
-          <span class="product-category">${escapeHtml(product.category)}</span>
           ${product.stock < 1 ? '<span class="product-stock-label">Sold out</span>' : ""}
         </div>
-        <div class="product-card-copy"><span>${escapeHtml(product.name)}</span><span>${formatMoney(product.price_cents / 100, product.price_currency || "USD")}</span></div>
-        <p class="product-size-note">${escapeHtml((product.sizes || []).join(" / "))}</p>
+        <div class="product-card-copy">
+          <span class="product-card-name">${escapeHtml(product.name)}</span>
+          <span class="product-card-prices"><strong>${formatMoney(product.price_cents / 100, product.price_currency || "NGN")}</strong></span>
+        </div>
       </a>
     `).join("");
   } catch (error) {
