@@ -1,4 +1,4 @@
-import { money } from "./shared.js?v=store1";
+import { formatMoney, money } from "./shared.js?v=store4";
 
 const sessionKey = "vysion-admin-session";
 const loginPanel = document.querySelector("[data-login-panel]");
@@ -141,7 +141,7 @@ function renderProducts() {
     row.append(productCell);
 
     for (const value of [
-      money.format(product.price_cents / 100),
+      formatMoney(product.price_cents / 100, product.price_currency || "USD"),
       String(product.stock),
       product.active ? "Live" : "Archived",
     ]) {
@@ -176,6 +176,7 @@ function editProduct(product) {
   }
   form.elements.namedItem("slug").dataset.touched = "true";
   form.elements.namedItem("price").value = (product.price_cents / 100).toFixed(2);
+  showMessage(document.querySelector("[data-product-message]"), product.price_currency === "USD" ? "This legacy price is in USD. Enter its new price in NGN before saving." : "Enter the product price in NGN.");
   form.elements.namedItem("sizes").value = (product.sizes || []).join(", ");
   form.elements.namedItem("images").value = (product.images || []).join(", ");
   form.elements.namedItem("active").checked = product.active;
@@ -296,7 +297,7 @@ async function loadOrders() {
       const values = [
         order.id.slice(0, 8),
         itemSummary,
-        money.format(order.total_cents / 100),
+        formatMoney(order.total_cents / 100, order.currency || "NGN"),
         order.status,
         new Date(order.created_at).toLocaleDateString(),
       ];
@@ -436,6 +437,7 @@ document.querySelector("[data-product-form]").addEventListener("submit", async (
     category: data.get("category"),
     description: data.get("description"),
     price_cents: Math.round(Number(data.get("price")) * 100),
+    price_currency: "NGN",
     stock: Number(data.get("stock")),
     sizes: String(data.get("sizes") || "").split(",").map((value) => value.trim()).filter(Boolean),
     images: String(data.get("images") || "").split(",").map((value) => value.trim()).filter(Boolean),
