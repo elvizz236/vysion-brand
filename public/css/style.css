@@ -466,7 +466,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .product-info .product-note{margin-top:12px;font-size:9px;line-height:1.6}
 @media(max-width:680px){.checkout-contact-card{padding:17px}.checkout-contact-fields{grid-template-columns:1fr;gap:12px}.checkout-contact-fields .checkout-address-field,.checkout-delivery-caption{grid-column:auto}}
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 :root{font-family:"Inter",Arial,Helvetica,sans-serif}
 html,body,button,input,textarea,select{font-family:"Inter",Arial,Helvetica,sans-serif}
 .brand-mark,.entry-logo-preview,h1,h2,h3,.product-price,.product-card-copy,.add-button,.button,.plain-button,.admin-nav button{font-family:"Inter",Arial,Helvetica,sans-serif}
