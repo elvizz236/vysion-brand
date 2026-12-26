@@ -8,7 +8,7 @@ export default async function handler(req, res) {
     if (cleanupError) return errorResponse(res, cleanupError, "Inventory could not be refreshed.");
     const { data, error } = await client
       .from("products")
-      .select("id, slug, name, category, description, price_cents, sizes, stock, images")
+      .select("id, slug, name, category, description, price_cents, price_currency, sizes, stock, images")
       .eq("active", true)
       .order("category")
       .order("name");
