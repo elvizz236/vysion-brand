@@ -1,4 +1,8 @@
-export const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+export function formatMoney(amount, currency = "NGN") {
+  const code = currency === "USD" ? "USD" : "NGN";
+  return new Intl.NumberFormat(code === "NGN" ? "en-NG" : "en-US", { style: "currency", currency: code }).format(amount);
+}
+export const money = { format: (amount) => formatMoney(amount, "NGN") };
 
 export function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (character) => ({
