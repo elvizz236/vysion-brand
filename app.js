@@ -64,23 +64,27 @@ async function renderProduct() {
         <h1>${escapeHtml(product.name)}</h1>
         <p class="product-price">${formatMoney(product.price_cents / 100, product.price_currency || "USD")} <small>${product.price_currency || "USD"}</small></p>
         <p class="product-description">${escapeHtml(product.description)}</p>
+        <div class="checkout-included-note"><span aria-hidden="true">✓</span><div><strong>Delivery included</strong><small>The displayed price is your final product price. No extra shipping fee at checkout.</small></div></div>
         <div class="size-label"><span>Available sizes</span><span>Collection 01</span></div>
         <div class="size-options" role="group" aria-label="Choose a size">
           ${(product.sizes || []).map((size, index) => `<button class="size-option${index === 0 ? " selected" : ""}" type="button" aria-pressed="${index === 0}" data-size>${escapeHtml(size)}</button>`).join("")}
         </div>
-        <div class="checkout-contact-fields">
-          <label>Email for your payment receipt<input data-checkout-email type="email" autocomplete="email" required></label>
+        <section class="checkout-contact-card">
+          <div class="checkout-contact-heading"><p class="eyebrow">SECURE CHECKOUT</p><h2>Where should we deliver?</h2><p>Your details are only used to process this order.</p></div>
+          <div class="checkout-contact-fields">
+          <label>Email for your payment receipt<input data-checkout-email type="email" autocomplete="email" placeholder="you@example.com" required></label>
           <label>Full name<input data-checkout-name type="text" autocomplete="name" maxlength="120" required></label>
           <label>Phone number<input data-checkout-phone type="tel" autocomplete="tel" required></label>
           <label class="checkout-address-field">Delivery address<input data-checkout-address type="text" autocomplete="street-address" maxlength="240" required></label>
           <label>City<input data-checkout-city type="text" autocomplete="address-level2" maxlength="80" required></label>
           <label>State<input data-checkout-state type="text" autocomplete="address-level1" maxlength="80" required></label>
-          <p>Nigeria delivery only.</p>
-        </div>
+          <p class="checkout-delivery-caption">Delivery available within Nigeria.</p>
+          </div>
+        </section>
         <button class="add-button" type="button" data-buy${soldOut || needsNgnPrice || !product.sizes?.length ? " disabled" : ""}>
           <span>${soldOut ? "Sold out" : needsNgnPrice ? "Price update required" : "Continue to Paystack"}</span><span>${formatMoney(product.price_cents / 100, product.price_currency || "USD")}</span>
         </button>
-        <p class="product-note" data-product-message>${soldOut ? "This piece is currently out of stock." : needsNgnPrice ? "This item still has its old USD price. The store owner must set its new NGN price before checkout." : "You’ll complete payment securely with Paystack."}</p>
+        <p class="product-note" data-product-message>${soldOut ? "This piece is currently out of stock." : needsNgnPrice ? "This item still has its old USD price. The store owner must set its new NGN price before checkout." : "Secure payment powered by Paystack. Delivery is already included in the price."}</p>
       </section>
     `;
 
