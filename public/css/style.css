@@ -442,3 +442,26 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   html { scroll-behavior: auto; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* VYSION product checkout — delivery included in product pricing */
+.checkout-included-note{display:flex;align-items:flex-start;gap:12px;margin:0 0 28px;padding:15px 16px;border:1px solid #d8d5ce;background:#efede8}
+.checkout-included-note>span{display:grid;width:22px;height:22px;flex:0 0 22px;place-items:center;border-radius:50%;color:#fff;background:#263e30;font-size:12px}
+.checkout-included-note strong{display:block;margin:1px 0 5px;font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.checkout-included-note small{display:block;color:#6f6b64;font-size:10px;line-height:1.6}
+.checkout-contact-card{margin:0 0 20px;padding:22px;border:1px solid var(--line);background:#fbfaf7}
+.checkout-contact-heading{margin-bottom:20px}
+.checkout-contact-heading .eyebrow{margin-bottom:8px}
+.checkout-contact-heading h2{margin:0 0 7px;font-size:22px;font-weight:400;letter-spacing:-.045em}
+.checkout-contact-heading>p:last-child{margin:0;color:var(--muted);font-size:10px;line-height:1.6}
+.checkout-contact-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px 12px}
+.checkout-contact-fields label{display:grid;min-width:0;gap:7px;color:#514d47;font-size:9px;font-weight:600;letter-spacing:.035em}
+.checkout-contact-fields input{width:100%;min-width:0;min-height:45px;padding:0 12px;border:1px solid #d8d5ce;border-radius:0;color:var(--ink);background:#fff;font-size:11px;font-weight:400;letter-spacing:0;transition:border-color .18s ease,box-shadow .18s ease}
+.checkout-contact-fields input::placeholder{color:#aaa59d}
+.checkout-contact-fields input:focus{border-color:var(--wine);outline:0;box-shadow:0 0 0 2px rgb(97 27 43 / 9%)}
+.checkout-contact-fields .checkout-address-field{grid-column:1/-1}
+.checkout-delivery-caption{grid-column:1/-1;margin:0;padding-top:3px;color:var(--muted);font-size:9px}
+.product-info .add-button{min-height:58px;align-items:center;margin-top:12px;padding:0 19px;font-size:10px;letter-spacing:.07em;text-transform:uppercase}
+.product-info .add-button span:last-child{font-size:12px;font-weight:600;letter-spacing:0}
+.product-info .product-note{margin-top:12px;font-size:9px;line-height:1.6}
+@media(max-width:680px){.checkout-contact-card{padding:17px}.checkout-contact-fields{grid-template-columns:1fr;gap:12px}.checkout-contact-fields .checkout-address-field,.checkout-delivery-caption{grid-column:auto}}
