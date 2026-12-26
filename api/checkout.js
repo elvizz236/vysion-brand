@@ -41,14 +41,8 @@ export default async function handler(req, res) {
     const { error: cleanupError } = await db.rpc("release_expired_orders");
     if (cleanupError) return errorResponse(res, cleanupError, "Expired inventory could not be released.");
 
-    const { data: setting, error: settingError } = await db.from("store_settings")
-      .select("value").eq("key", "shippingFee").maybeSingle();
-    if (settingError) return errorResponse(res, settingError, "Shipping settings could not be loaded.");
-    const fee = Number(setting?.value);
-    if (!setting || !String(setting.value).trim() || !Number.isFinite(fee) || fee < 0 || fee > 100000) {
-      return fail(res, 503, "Set a valid shipping fee in NGN in the store admin before accepting orders.");
-    }
-    const shipping = Math.round(fee * 100);
+    // Product prices already include delivery. Never add a second shipping charge.
+    const shipping = 0;
 
     const { data: product, error: productError } = await db.from("products")
       .select("id, slug, name, price_cents, price_currency, sizes")
@@ -60,7 +54,7 @@ export default async function handler(req, res) {
 
     orderId = randomUUID();
     const subtotal = product.price_cents * quantity;
-    const total = subtotal + shipping;
+    const total = subtotal;
     if (!Number.isSafeInteger(total) || total < 1) return fail(res, 400, "The order total is invalid.");
 
     const { error: insertError } = await db.from("orders").insert({
