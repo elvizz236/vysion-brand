@@ -1,4 +1,4 @@
-import { escapeHtml, initializeShared, money } from "./shared.js?v=store2";
+import { escapeHtml, initializeShared, formatMoney } from "./shared.js?v=store4";
 
 const imageTag = (src, alt, className = "") =>
   `<img class="${className}" src="${escapeHtml(src)}" alt="${escapeHtml(alt)}">`;
@@ -30,7 +30,7 @@ async function renderShop() {
           <span class="product-category">${escapeHtml(product.category)}</span>
           ${product.stock < 1 ? '<span class="product-stock-label">Sold out</span>' : ""}
         </div>
-        <div class="product-card-copy"><span>${escapeHtml(product.name)}</span><span>${money.format(product.price_cents / 100)}</span></div>
+        <div class="product-card-copy"><span>${escapeHtml(product.name)}</span><span>${formatMoney(product.price_cents / 100, product.price_currency || "USD")}</span></div>
         <p class="product-size-note">${escapeHtml((product.sizes || []).join(" / "))}</p>
       </a>
     `).join("");
@@ -54,6 +54,7 @@ async function renderProduct() {
     document.title = `${product.name} — VYSION`;
     document.querySelector("[data-breadcrumb]").textContent = product.name;
     const soldOut = product.stock < 1;
+    const needsNgnPrice = product.price_currency !== "NGN";
     container.innerHTML = `
       <div class="product-gallery">
         ${(product.images || []).map((image, index) => `<div class="detail-image${product.transparent_bg ? " has-transparent-product-bg" : ""}">${imageTag(image, `${product.name}${index ? `, view ${index + 1}` : ""}`)}</div>`).join("")}
@@ -76,10 +77,10 @@ async function renderProduct() {
           <label>State<input data-checkout-state type="text" autocomplete="address-level1" maxlength="80" required></label>
           <p>Nigeria delivery only.</p>
         </div>
-        <button class="add-button" type="button" data-buy${soldOut || !product.sizes?.length ? " disabled" : ""}>
-          <span>${soldOut ? "Sold out" : "Continue to Paystack"}</span><span>${money.format(product.price_cents / 100)}</span>
+        <button class="add-button" type="button" data-buy${soldOut || needsNgnPrice || !product.sizes?.length ? " disabled" : ""}>
+          <span>${soldOut ? "Sold out" : needsNgnPrice ? "Price update required" : "Continue to Paystack"}</span><span>${money.format(product.price_cents / 100)}</span>
         </button>
-        <p class="product-note" data-product-message>${soldOut ? "This piece is currently out of stock." : "You’ll complete payment securely with Paystack."}</p>
+        <p class="product-note" data-product-message>${soldOut ? "This piece is currently out of stock." : needsNgnPrice ? "This item still has its old USD price. The store owner must set its new NGN price before checkout." : "You’ll complete payment securely with Paystack."}</p>
       </section>
     `;
 
@@ -96,7 +97,7 @@ async function renderProduct() {
     });
 
     const buyButton = container.querySelector("[data-buy]");
-    if (buyButton && !soldOut) {
+    if (buyButton && !soldOut && !needsNgnPrice) {
       buyButton.addEventListener("click", async () => {
         const message = container.querySelector("[data-product-message]");
         const email = container.querySelector("[data-checkout-email]");
