@@ -49,6 +49,7 @@ try {
     category: product.category || "",
     description: product.description || "",
     price_cents: Math.round(Number(product.price) * 100),
+    price_currency: "USD",
     sizes: parseList(product.sizes),
     stock: Number(product.stock) || 0,
     images: parseList(product.images).map(rewriteImage),
