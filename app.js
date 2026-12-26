@@ -62,7 +62,7 @@ async function renderProduct() {
       <section class="product-info">
         <p class="eyebrow">${escapeHtml(product.category)} / VYSION 01</p>
         <h1>${escapeHtml(product.name)}</h1>
-        <p class="product-price">${formatMoney(product.price_cents / 100, product.price_currency || "USD")} <small>USD</small></p>
+        <p class="product-price">${formatMoney(product.price_cents / 100, product.price_currency || "USD")} <small>${product.price_currency || "USD"}</small></p>
         <p class="product-description">${escapeHtml(product.description)}</p>
         <div class="size-label"><span>Available sizes</span><span>Collection 01</span></div>
         <div class="size-options" role="group" aria-label="Choose a size">
@@ -78,7 +78,7 @@ async function renderProduct() {
           <p>Nigeria delivery only.</p>
         </div>
         <button class="add-button" type="button" data-buy${soldOut || needsNgnPrice || !product.sizes?.length ? " disabled" : ""}>
-          <span>${soldOut ? "Sold out" : needsNgnPrice ? "Price update required" : "Continue to Paystack"}</span><span>${money.format(product.price_cents / 100)}</span>
+          <span>${soldOut ? "Sold out" : needsNgnPrice ? "Price update required" : "Continue to Paystack"}</span><span>${formatMoney(product.price_cents / 100, product.price_currency || "USD")}</span>
         </button>
         <p class="product-note" data-product-message>${soldOut ? "This piece is currently out of stock." : needsNgnPrice ? "This item still has its old USD price. The store owner must set its new NGN price before checkout." : "You’ll complete payment securely with Paystack."}</p>
       </section>
