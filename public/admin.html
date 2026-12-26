@@ -65,11 +65,16 @@
                 <label>Stock quantity<input name="stock" type="number" min="0" step="1" required></label>
                 <label>Sizes (comma separated)<input name="sizes" placeholder="S, M, L, XL"></label>
                 <label class="full-row">Description<textarea name="description" rows="3" maxlength="2000"></textarea></label>
-                <label class="full-row">Image URLs (comma separated)<input name="images" placeholder="/images/product.jpg"></label>
-                <label class="upload-field full-row">Upload a product image
-                  <input type="file" accept="image/png,image/jpeg,image/webp" data-product-upload>
-                          <small>JPG, PNG, or WebP. Uploaded images are stored in the store media bucket.</small>
-                </label>
+                <div class="product-image-manager full-row">
+                  <div class="product-image-preview"><p class="eyebrow">PRODUCT IMAGE PREVIEW</p><div class="product-preview-stage"><img data-product-preview-image alt="Selected product view preview"><span data-product-preview-empty>Add a front or back image</span></div><div class="product-preview-switch" role="group" aria-label="Preview product side"><button type="button" class="is-active" data-preview-side="front">Front</button><button type="button" data-preview-side="back">Back</button></div></div>
+                  <div class="product-image-fields">
+                    <label>Front image URL<input name="frontImage" placeholder="https://... or /images/..."></label>
+                    <label class="upload-field">Upload front image<input type="file" accept="image/png,image/jpeg,image/webp" data-product-upload="front"></label>
+                    <label>Back image URL<input name="backImage" placeholder="https://... or /images/..."></label>
+                    <label class="upload-field">Upload back image<input type="file" accept="image/png,image/jpeg,image/webp" data-product-upload="back"></label>
+                    <small>Choose a clear front image and optional back image. The storefront gallery displays them in this order.</small>
+                  </div>
+                </div>
                 <label class="checkbox-field"><span>Visible in shop</span><input name="active" type="checkbox" checked></label>
               </div>
               <div class="form-actions">
@@ -151,6 +156,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="/js/admin.js?v=store6"></script>
+  <script type="module" src="/js/admin.js?v=store7"></script>
 </body>
 </html>
