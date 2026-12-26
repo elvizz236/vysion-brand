@@ -62,7 +62,7 @@ async function renderProduct() {
       <section class="product-info">
         <p class="eyebrow">${escapeHtml(product.category)} / VYSION 01</p>
         <h1>${escapeHtml(product.name)}</h1>
-        <p class="product-price">${money.format(product.price_cents / 100)} <small>USD</small></p>
+        <p class="product-price">${formatMoney(product.price_cents / 100, product.price_currency || "USD")} <small>USD</small></p>
         <p class="product-description">${escapeHtml(product.description)}</p>
         <div class="size-label"><span>Available sizes</span><span>Collection 01</span></div>
         <div class="size-options" role="group" aria-label="Choose a size">
