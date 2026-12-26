@@ -179,7 +179,8 @@ function editProduct(product) {
   showMessage(document.querySelector("[data-product-message]"), product.price_currency === "USD" ? "This legacy price is in USD. Enter its new price in NGN before saving." : "Enter the product price in NGN.");
   form.elements.namedItem("sizes").value = (product.sizes || []).join(", ");
   form.elements.namedItem("frontImage").value = (product.images || [])[0] || "";
-  form.elements.namedItem("backImage").value = (product.images || [])[1] || "";\n  updateProductImagePreview();
+  form.elements.namedItem("backImage").value = (product.images || [])[1] || "";
+  updateProductImagePreview();
   form.elements.namedItem("active").checked = product.active;
   form.elements.namedItem("transparent_bg").checked = product.transparent_bg !== true;
   document.querySelector("[data-product-form-title]").textContent = `Edit ${product.name}`;
@@ -206,7 +207,8 @@ function clearProductForm() {
   form.elements.namedItem("active").checked = true;
   form.elements.namedItem("transparent_bg").checked = true;
   form.elements.namedItem("slug").dataset.touched = "false";
-  document.querySelector("[data-product-form-title]").textContent = "New product";\n  updateProductImagePreview();
+  document.querySelector("[data-product-form-title]").textContent = "New product";
+  updateProductImagePreview();
   document.querySelector("[data-cancel-edit]").classList.add("is-hidden");
   showMessage(document.querySelector("[data-product-message]"), "");
 }
