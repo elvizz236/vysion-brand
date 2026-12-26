@@ -1,4 +1,4 @@
-import { money } from "./shared.js?v=store3";
+import { formatMoney, money } from "./public/js/shared.js?v=store4";
 
 const sessionKey = "vysion-admin-session";
 const loginPanel = document.querySelector("[data-login-panel]");
@@ -141,7 +141,7 @@ function renderProducts() {
     row.append(productCell);
 
     for (const value of [
-      money.format(product.price_cents / 100),
+      formatMoney(product.price_cents / 100, product.price_currency || "USD"),
       String(product.stock),
       product.active ? "Live" : "Archived",
     ]) {
@@ -176,11 +176,10 @@ function editProduct(product) {
   }
   form.elements.namedItem("slug").dataset.touched = "true";
   form.elements.namedItem("price").value = (product.price_cents / 100).toFixed(2);
+  showMessage(document.querySelector("[data-product-message]"), product.price_currency === "USD" ? "This legacy price is in USD. Enter its new price in NGN before saving." : "Enter the product price in NGN.");
   form.elements.namedItem("sizes").value = (product.sizes || []).join(", ");
   form.elements.namedItem("images").value = (product.images || []).join(", ");
-  form.elements.namedItem("transparent_bg").checked = product.transparent_bg === true;
   form.elements.namedItem("active").checked = product.active;
-  updateProductPreview();
   document.querySelector("[data-product-form-title]").textContent = `Edit ${product.name}`;
   document.querySelector("[data-cancel-edit]").classList.remove("is-hidden");
   form.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -203,59 +202,10 @@ function clearProductForm() {
   form.reset();
   form.elements.namedItem("id").value = "";
   form.elements.namedItem("active").checked = true;
-  form.elements.namedItem("transparent_bg").checked = false;
   form.elements.namedItem("slug").dataset.touched = "false";
   document.querySelector("[data-product-form-title]").textContent = "New product";
   document.querySelector("[data-cancel-edit]").classList.add("is-hidden");
   showMessage(document.querySelector("[data-product-message]"), "");
-  updateProductPreview();
-}
-
-function productImageUrls() {
-  return String(document.querySelector("[name='images']").value)
-    .split(",")
-    .map((url) => url.trim())
-    .filter(Boolean);
-}
-
-function updateProductPreview() {
-  const form = document.querySelector("[data-product-form]");
-  const urls = productImageUrls();
-  const imagePanel = document.querySelector("[data-product-preview-image]");
-  const gallery = document.querySelector("[data-product-preview-gallery]");
-  const transparent = form.elements.namedItem("transparent_bg").checked;
-  imagePanel.classList.toggle("has-transparent-product-bg", transparent);
-  imagePanel.replaceChildren();
-  if (urls[0]) {
-    const image = document.createElement("img");
-    image.src = urls[0];
-    image.alt = "Product storefront preview";
-    imagePanel.append(image);
-  } else {
-    const empty = document.createElement("p");
-    empty.textContent = "Upload or add an image URL to preview.";
-    imagePanel.append(empty);
-  }
-  gallery.replaceChildren();
-  for (const [index, url] of urls.entries()) {
-    const image = document.createElement("img");
-    image.src = url;
-    image.alt = `Product image ${index + 1} preview`;
-    gallery.append(image);
-  }
-  document.querySelector("[data-product-preview-name]").textContent =
-    form.elements.namedItem("name").value.trim() || "Product name";
-  const price = Number(form.elements.namedItem("price").value);
-  document.querySelector("[data-product-preview-price]").textContent =
-    Number.isFinite(price) && price >= 0 ? money.format(price) : "";
-}
-
-function formatOrderTotal(order) {
-  const currency = order.currency?.toUpperCase() || "NGN";
-  return new Intl.NumberFormat(currency === "USD" ? "en-US" : "en-NG", {
-    style: "currency",
-    currency,
-  }).format(order.total_cents / 100);
 }
 
 async function loadSettings() {
@@ -347,7 +297,7 @@ async function loadOrders() {
       const values = [
         order.id.slice(0, 8),
         itemSummary,
-        formatOrderTotal(order),
+        formatMoney(order.total_cents / 100, order.currency || "NGN"),
         order.status,
         new Date(order.created_at).toLocaleDateString(),
       ];
@@ -487,10 +437,10 @@ document.querySelector("[data-product-form]").addEventListener("submit", async (
     category: data.get("category"),
     description: data.get("description"),
     price_cents: Math.round(Number(data.get("price")) * 100),
+    price_currency: "NGN",
     stock: Number(data.get("stock")),
     sizes: String(data.get("sizes") || "").split(",").map((value) => value.trim()).filter(Boolean),
     images: String(data.get("images") || "").split(",").map((value) => value.trim()).filter(Boolean),
-    transparent_bg: form.elements.namedItem("transparent_bg").checked,
     active: form.elements.namedItem("active").checked,
   };
   const message = document.querySelector("[data-product-message]");
@@ -509,31 +459,23 @@ document.querySelector("[data-product-form]").addEventListener("submit", async (
 
 document.querySelector("[data-product-upload]").addEventListener("change", async (event) => {
   const input = event.currentTarget;
-  const files = [...(input.files || [])];
-  if (!files.length) return;
+  const file = input.files?.[0];
+  if (!file) return;
   const message = document.querySelector("[data-product-message]");
   try {
+    const result = await adminFetch("/api/admin/upload-url", {
+      method: "POST",
+      body: JSON.stringify({ contentType: file.type, size: file.size }),
+    });
+    const upload = await fetch(result.signedUrl, {
+      method: "PUT",
+      headers: { "Content-Type": file.type },
+      body: file,
+    });
+    if (!upload.ok) throw new Error("Image upload failed. Try a smaller JPG, PNG, or WebP.");
     const images = document.querySelector("[name='images']");
-    const currentImages = productImageUrls();
-    if (currentImages.length + files.length > 8) {
-      throw new Error("A product can have up to 8 images. Remove an image URL before adding more.");
-    }
-    for (const file of files) {
-      const result = await adminFetch("/api/admin/upload-url", {
-        method: "POST",
-        body: JSON.stringify({ contentType: file.type, size: file.size }),
-      });
-      const upload = await fetch(result.signedUrl, {
-        method: "PUT",
-        headers: { "Content-Type": file.type },
-        body: file,
-      });
-      if (!upload.ok) throw new Error("An image upload failed. Try a smaller JPG, PNG, or WebP.");
-      currentImages.push(result.publicUrl);
-      images.value = currentImages.join(", ");
-      updateProductPreview();
-    }
-    showMessage(message, "Images uploaded. Save the product to keep them.", true);
+    images.value = [images.value, result.publicUrl].filter(Boolean).join(", ");
+    showMessage(message, "Image uploaded. Save the product to keep it.", true);
   } catch (error) {
     showMessage(message, error.message);
   } finally {
@@ -639,13 +581,7 @@ document.querySelector("[name='name']").addEventListener("input", (event) => {
   const slugInput = document.querySelector("[name='slug']");
   if (slugInput.dataset.touched === "true") return;
   slugInput.value = event.currentTarget.value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  updateProductPreview();
 });
-for (const selector of ["[name='name']", "[name='images']", "[name='price']", "[name='transparent_bg']"]) {
-  document.querySelector(selector).addEventListener("input", updateProductPreview);
-  document.querySelector(selector).addEventListener("change", updateProductPreview);
-}
-updateProductPreview();
 document.querySelector("[name='slug']").addEventListener("input", (event) => {
   event.currentTarget.dataset.touched = "true";
 });
