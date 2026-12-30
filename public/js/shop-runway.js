@@ -1,30 +1,9 @@
 import { escapeHtml, initializeShared, formatMoney } from "./shared.js?v=store5";
-const $=s=>document.querySelector(s);
-const img=(src,alt)=>`<img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}">`;
-async function init(){
- await initializeShared();
- try{
-  const [pr,sr]=await Promise.all([fetch("/api/products"),fetch("/api/settings")]);
-  const pd=await pr.json().catch(()=>({})),sd=await sr.json().catch(()=>({}));
-  if(!pr.ok)throw Error(pd.error||"The collection is temporarily unavailable.");
-  if(!Array.isArray(pd.products))throw Error("The collection response was invalid.");
-  const products=pd.products;
-  const custom=String(sd.settings?.shopCarouselImages||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean).slice(0,12);
-  const looks=custom.length?custom.map((image,i)=>({image,product:products[i]||null})):products.filter(p=>p.images?.[0]).map(p=>({image:p.images[0],product:p}));
-  const lineup=$("[data-runway-lineup]");
-  if(!looks.length)lineup.innerHTML='<p class="runway-error">Add model images in Store admin → Brand &amp; footer → Runway carousel.</p>';
-  else{
-   let index=0,timer;
-   lineup.innerHTML=looks.map((l,i)=>`<a class="runway-model" data-runway-model="${i}" href="${l.product?"/product?slug="+encodeURIComponent(l.product.slug):"#collection}" aria-label="View ${escapeHtml(l.product?.name||"VYSION look")}">${img(l.image,l.product?.name||"VYSION look")}</a>`).join("");
-   const show=n=>{index=(n+looks.length)%looks.length;lineup.querySelectorAll("[data-runway-model]").forEach((el,i)=>{const d=Math.min((i-index+looks.length)%looks.length,(index-i+looks.length)%looks.length);el.classList.toggle("is-main",i===index);el.classList.toggle("is-near",d===1);el.classList.toggle("is-far",d>1)});const p=looks[index].product;$("[data-runway-name]").textContent=p?.name||"THE VYSION EDIT";$("[data-runway-category]").textContent=p?.category||"COLLECTION 01";$("[data-runway-link]").href=p?"/product?slug="+encodeURIComponent(p.slug):"#collection";$("[data-runway-number]").textContent=String(index+1).padStart(2,"0")+" / "+String(looks.length).padStart(2,"0");$("[data-runway-progress]").style.width=((index+1)/looks.length*100)+"%"};
-   const restart=()=>{clearInterval(timer);if(looks.length>1)timer=setInterval(()=>show(index+1),5200)};
-   $("[data-runway-prev]").addEventListener("click",()=>{show(index-1);restart()});$("[data-runway-next]").addEventListener("click",()=>{show(index+1);restart()});
-   lineup.addEventListener("click",e=>{const el=e.target.closest("[data-runway-model]");if(!el)return;const n=Number(el.dataset.runwayModel);if(n!==index){e.preventDefault();show(n);restart()}});
-   show(0);restart();
-  }
-  const ordered=[...products].sort((a,b)=>String(a.category||"").localeCompare(String(b.category||""))||String(a.name||"").localeCompare(String(b.name||"")));
-  $("[data-runway-count]").textContent=String(ordered.length).padStart(2,"0")+" PIECES / VYSION";
-  $("[data-runway-grid]").innerHTML=ordered.map(p=>`<a class="runway-product-card" href="/product?slug=${encodeURIComponent(p.slug)}"><div class="runway-product-photo">${img(p.images?.[0]||"/window.svg",p.name)}</div><div class="runway-product-meta"><span>${escapeHtml(p.name)}</span><strong>${formatMoney(p.price_cents/100,p.price_currency||"NGN")}</strong></div><p>${escapeHtml(p.category||"VYSION COLLECTION")}</p></a>`).join("")||'<p class="runway-error">No products to display yet.</p>';
- }catch(e){$("[data-runway-lineup]").innerHTML=`<p class="runway-error">${escapeHtml(e.message)}</p>`;$("[data-runway-grid]").innerHTML=`<p class="runway-error">${escapeHtml(e.message)}</p>`;}
-}
+const $ = (s) => document.querySelector(s);
+const img = (src, alt) => '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '" loading="eager">';
+let active=0, items=[], timer;
+function show(next){if(!items.length)return;active=(next+items.length)%items.length;const selected=items[active];const rail=$("[data-rack-hangers]");rail.querySelectorAll("[data-rack-item]").forEach((node,index)=>{const d=Math.min((index-active+items.length)%items.length,(active-index+items.length)%items.length);node.classList.toggle("is-selected",index===active);node.classList.toggle("is-adjacent",d===1);node.classList.toggle("is-away",d>1)});$("[data-rack-name]").textContent=selected.product?.name||"THE VYSION EDIT";$("[data-rack-kicker]").textContent=selected.product?.category||"VYSION / NEW DROP";$("[data-rack-price]").textContent=selected.product?formatMoney(selected.product.price_cents/100,selected.product.price_currency||"NGN"):"";$("[data-rack-view]").href=selected.product?"/product?slug="+encodeURIComponent(selected.product.slug):"#collection";$("[data-rack-number]").textContent=String(active+1).padStart(2,"0")+" / "+String(items.length).padStart(2,"0");$("[data-rack-progress]").style.width=((active+1)/items.length*100)+"%";}
+function restart(){clearInterval(timer);if(items.length>1&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(()=>show(active+1),4800);}
+function renderGrid(products){const grid=$("[data-rack-grid]");$("[data-rack-total]").textContent=String(products.length).padStart(2,"0")+" PIECES";grid.innerHTML=products.map(p=>'<a class="rack-grid-card" href="/product?slug='+encodeURIComponent(p.slug)+'"><div class="rack-grid-image">'+img(p.images?.[0]||"/window.svg",p.name)+'</div><div class="rack-grid-copy"><span>'+escapeHtml(p.name)+'</span><strong>'+formatMoney(p.price_cents/100,p.price_currency||"NGN")+'</strong></div><small>'+escapeHtml(p.category||"VYSION COLLECTION")+'</small></a>').join("")||'<p class="rack-loading">THE COLLECTION IS COMING SOON.</p>';}
+async function init(){await initializeShared();try{const responses=await Promise.all([fetch("/api/products"),fetch("/api/settings")]);const pd=await responses[0].json().catch(()=>({}));const sd=await responses[1].json().catch(()=>({}));if(!responses[0].ok||!Array.isArray(pd.products))throw new Error(pd.error||"The collection could not be loaded.");const products=pd.products;const custom=String(sd.settings?.shopCarouselImages||"").split(/\\r?\\n/).map(v=>v.trim()).filter(Boolean).slice(0,12);items=custom.length?custom.map((src,i)=>({src,product:products[i]||null})):products.filter(p=>p.images?.[0]).map(p=>({src:p.images[0],product:p}));const hangers=$("[data-rack-hangers]");if(!items.length){hangers.innerHTML='<p class="rack-loading">ADD PRODUCT IMAGES IN YOUR STORE ADMIN TO BUILD THE COLLECTION.</p>';}else{hangers.innerHTML=items.map((item,i)=>'<button class="rack-hanger" type="button" data-rack-item="'+i+'" aria-label="Select '+escapeHtml(item.product?.name||"VYSION product")+'"><span class="rack-hook"></span><span class="rack-garment">'+img(item.src,item.product?.name||"VYSION product")+'</span></button>').join("");hangers.addEventListener("click",e=>{const b=e.target.closest("[data-rack-item]");if(!b)return;show(Number(b.dataset.rackItem));restart();});show(0);restart();}$("[data-rack-prev]").addEventListener("click",()=>{show(active-1);restart()});$("[data-rack-next]").addEventListener("click",()=>{show(active+1);restart()});renderGrid(products);}catch(error){$("[data-rack-hangers]").innerHTML='<p class="rack-loading">'+escapeHtml(error.message)+'</p>';$("[data-rack-grid]").innerHTML="";}}
 init();
