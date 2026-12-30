@@ -1,141 +1,53 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f5">
-  <meta name="description" content="VYSION — independent streetwear. Discover the collection.">
-  <title>VYSION — The Runway Edit</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
-  <style>
-:root{--paper:#f7f7f5;--ink:#151515;--muted:#777;--line:#dcdcd8;--accent:#c8ff35;font-family:"DM Sans",Arial,sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit}.topbar{height:76px;padding:0 5vw;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;background:var(--paper);position:relative;z-index:5}.wordmark{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:27px;letter-spacing:-2px}.wordmark span{color:#8aa52a}.topbar nav{display:flex;justify-content:center;gap:34px;font-size:10px;font-weight:700;letter-spacing:.14em}.bag{justify-self:end;font-size:10px;font-weight:700;letter-spacing:.12em}.bag span{font-size:15px;margin-left:7px}.runway{height:min(760px,calc(100svh - 76px));min-height:590px;position:relative;overflow:hidden;background:#d8d8d5;color:white}.runway-track,.runway-slide,.runway-slide img{position:absolute;inset:0;width:100%;height:100%}.runway-slide{opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s}.runway-slide.active{opacity:1;visibility:visible}.runway-slide img{object-fit:cover;object-position:center 35%;filter:brightness(.77);transform:scale(1.015);transition:transform 6s ease}.runway-slide.active img{transform:scale(1.07)}.runway-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.1) 65%,rgba(0,0,0,.08)),linear-gradient(0deg,rgba(0,0,0,.35),transparent 42%);pointer-events:none}.hero-copy{position:absolute;z-index:2;left:9%;top:50%;transform:translateY(-44%);max-width:590px}.kicker{font-size:9px;letter-spacing:.22em;font-weight:700}.hero-copy .kicker{color:var(--accent)}.edition{font-size:9px;letter-spacing:.17em;color:rgba(255,255,255,.7);margin:26px 0 12px}.hero-copy h1{font-size:clamp(54px,8vw,112px);line-height:.91;letter-spacing:-.085em;margin:0;font-weight:600}.hero-description{font-size:12px;line-height:1.7;color:rgba(255,255,255,.78);margin:24px 0 30px}.hero-cta{display:inline-flex;align-items:center;gap:35px;border-bottom:1px solid rgba(255,255,255,.7);padding:0 0 12px;font-size:9px;letter-spacing:.15em;font-weight:700}.hero-cta span{font-size:17px}.runway-controls{position:absolute;z-index:3;right:8%;bottom:82px;display:flex;align-items:center;gap:18px}.arrow{width:38px;height:38px;border:1px solid rgba(255,255,255,.55);border-radius:50%;color:white;background:transparent;cursor:pointer;font-size:17px;transition:.2s}.arrow:hover{background:white;color:#111}.dots{display:flex;gap:7px}.dot{width:5px;height:5px;border:0;border-radius:50%;padding:0;background:rgba(255,255,255,.45);cursor:pointer}.dot.active{width:22px;border-radius:10px;background:var(--accent)}.runway-caption{position:absolute;z-index:2;left:5vw;right:5vw;bottom:25px;display:flex;justify-content:space-between;font-size:8px;letter-spacing:.16em;color:rgba(255,255,255,.75)}.runway-empty{padding:10vw;color:#222}.runway-empty h1{font-size:60px}.collection{padding:90px 7vw 35px}.section-top{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:17px}.section-top .kicker,.section-count{margin:0;font-size:9px;letter-spacing:.16em}.section-count{color:var(--muted)}.collection-heading{display:flex;justify-content:space-between;align-items:flex-end;padding:52px 0 40px}.collection-heading h2{font-size:clamp(48px,7vw,88px);line-height:.9;letter-spacing:-.08em;font-weight:500;margin:0}.collection-heading h2 em{font-family:"Playfair Display",Georgia,serif;font-weight:700}.collection-heading>p{font-size:11px;line-height:1.8;color:var(--muted);margin:0 0 5px}.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 15px}.product-card{min-width:0}.product-image{height:auto;aspect-ratio:3/4;background:#eeeee9;overflow:hidden;position:relative}.product-image img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}.product-card:hover img{transform:scale(1.045)}.product-meta{display:flex;justify-content:space-between;gap:10px;padding-top:13px;font-size:11px}.product-meta strong{font-weight:700;white-space:nowrap}.product-category{font-size:8px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-top:7px}.sold-out{position:absolute;left:12px;bottom:12px;background:#171717;color:#fff;padding:7px 9px;font-size:8px;letter-spacing:.1em}.loading,.error{grid-column:1/-1;color:var(--muted);font-size:12px;padding:25px 0}.collection-bottom{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:65px;padding:22px 0;font-size:8px;letter-spacing:.14em}.collection-bottom a{font-weight:700}.about{background:#171717;color:#fff;padding:75px 7vw;display:flex;align-items:flex-end;justify-content:space-between}.about>span{font-size:8px;letter-spacing:.16em;color:#aaa}.about p{font-size:clamp(28px,4vw,48px);line-height:1.1;letter-spacing:-.06em;margin:0}.about strong{font-family:"Playfair Display",Georgia,serif}.runway-slide .slide-label{position:absolute;right:7%;top:9%;font-size:9px;letter-spacing:.18em;color:rgba(255,255,255,.8)}@media(max-width:800px){.topbar{height:64px;padding:0 20px;grid-template-columns:1fr 1fr}.topbar nav{display:none}.wordmark{font-size:24px}.runway{height:78svh;min-height:570px}.runway-slide img{object-position:center}.hero-copy{left:7%;right:7%;top:48%;max-width:88%}.hero-copy h1{font-size:clamp(52px,12vw,78px)}.runway-controls{right:7%;bottom:75px}.runway-caption{left:7%;right:7%;font-size:7px}.collection{padding:65px 5vw 25px}.collection-heading{display:block;padding:40px 0 30px}.collection-heading>p{margin-top:22px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}.product-meta{font-size:10px}.collection-bottom{font-size:7px}.about{padding:55px 6vw;display:grid;gap:25px}.about p{grid-row:1}.about>span:last-child{justify-self:start}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff">
+<meta name="description" content="VYSION — discover the latest looks.">
+<title>VYSION — Try the Look</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#151515;--muted:#777;--line:#e8e8e8;--paper:#fff;--lime:#c9f45b;font-family:"DM Sans",Arial,sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:#fff}a{color:inherit;text-decoration:none}button{font:inherit}
+.header{height:76px;padding:0 5.2vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f0f0f0;background:#fff;position:sticky;top:0;z-index:20}.logo{font-size:25px;font-weight:800;letter-spacing:-1.8px}.logo i{font-style:normal;color:#8eaa35}.nav{display:flex;gap:34px;font-size:10px;font-weight:700;letter-spacing:.12em}.header-right{display:flex;align-items:center;gap:24px;font-size:10px;font-weight:700;letter-spacing:.1em}.menu{display:none;border:0;background:none;font-size:22px}
+main{overflow:hidden}.intro{padding:58px 7vw 0;max-width:1500px;margin:auto}.eyebrow{font-size:9px;font-weight:700;letter-spacing:.18em;color:#777;margin:0 0 12px}.intro h1{font-size:clamp(48px,7vw,88px);line-height:.92;letter-spacing:-.085em;font-weight:600;margin:0}.intro p:last-child{font-size:12px;color:#777;margin:17px 0 0;line-height:1.6}
+.runway{position:relative;height:clamp(490px,64vw,760px);max-height:calc(100svh - 210px);min-height:490px;margin:4px auto 0;max-width:1600px;background:#fff;overflow:hidden}.runway-window{position:absolute;inset:0;overflow:hidden}.lineup{height:100%;display:flex;align-items:flex-end;justify-content:center;gap:clamp(0px,1.5vw,22px);padding:0 5vw 74px;transition:transform .85s cubic-bezier(.22,.75,.2,1);will-change:transform}.model{position:relative;flex:0 0 17%;height:82%;display:flex;align-items:flex-end;justify-content:center;opacity:.72;transform:scale(.78);transform-origin:bottom center;transition:transform .85s cubic-bezier(.22,.75,.2,1),opacity .7s;min-width:0}.model img{width:100%;height:100%;object-fit:contain;object-position:center bottom;mix-blend-mode:multiply;display:block}.model.is-main{flex-basis:23%;height:100%;opacity:1;transform:scale(1)}.model.is-near{opacity:.9;transform:scale(.9)}.model.is-far{opacity:.48;transform:scale(.7)}.model-info{position:absolute;bottom:0;left:7vw;display:flex;align-items:center;gap:14px;font-size:10px;letter-spacing:.06em}.model-info strong{font-size:12px}.model-info span{color:#777}.look-action{position:absolute;right:7vw;bottom:68px;display:flex;align-items:center;gap:10px;font-size:9px;font-weight:700;letter-spacing:.12em}.look-action b{width:34px;height:34px;border:1px solid #d8d8d8;border-radius:50%;display:grid;place-items:center;font-size:15px}.controls{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:15px}.control{height:36px;width:36px;border:1px solid #ddd;border-radius:50%;background:#fff;cursor:pointer;transition:background .2s,color .2s,border-color .2s}.control:hover{background:#161616;color:white;border-color:#161616}.progress{width:120px;height:2px;background:#e6e6e6;position:relative}.progress span{position:absolute;left:0;top:0;height:2px;width:0;background:#151515;transition:width .35s}.look-number{font-size:9px;color:#777;letter-spacing:.12em;min-width:38px}
+.products{padding:82px 7vw 88px;max-width:1500px;margin:auto;border-top:1px solid #f1f1f1}.products-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:28px}.products-head h2{font-size:clamp(34px,5vw,56px);letter-spacing:-.07em;font-weight:600;margin:0}.products-head p{font-size:10px;letter-spacing:.12em;color:#777;margin:0}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 14px}.card{min-width:0}.photo{aspect-ratio:3/4;background:#f7f7f7;overflow:hidden;position:relative}.photo img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .6s cubic-bezier(.2,.7,.2,1)}.card:hover .photo img{transform:scale(1.045)}.meta{display:flex;justify-content:space-between;gap:10px;padding-top:12px;font-size:11px}.meta strong{font-weight:700;white-space:nowrap}.category{font-size:8px;letter-spacing:.14em;color:#888;text-transform:uppercase;margin:7px 0 0}.loading,.error{grid-column:1/-1;padding:28px 0;font-size:12px;color:#777}
+.footer{border-top:1px solid #eee;padding:28px 7vw;display:flex;justify-content:space-between;gap:20px;font-size:9px;letter-spacing:.12em;color:#777}.footer strong{color:#151515}
+@media(max-width:760px){.header{height:64px;padding:0 20px}.nav{display:none}.header-right{gap:12px}.menu{display:block}.intro{padding:45px 6vw 0}.intro h1{font-size:clamp(48px,12vw,76px)}.runway{height:560px;min-height:560px;max-height:none;margin-top:12px}.lineup{gap:0;padding:0 2vw 74px}.model{flex-basis:22%;height:67%;transform:scale(.78)}.model.is-main{flex-basis:36%;height:88%;transform:scale(1)}.model.is-near{transform:scale(.88)}.model.is-far{transform:scale(.62)}.model-info{left:6vw;bottom:10px;gap:8px;font-size:9px}.model-info strong{font-size:11px}.look-action{right:6vw;bottom:65px;font-size:8px}.controls{bottom:16px}.products{padding:60px 5vw}.products-head{align-items:start;gap:12px;flex-direction:column}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 10px}.meta{font-size:10px}.footer{padding:24px 5vw;font-size:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="wordmark" href="./index.html">VYSION<span>.</span></a>
-    <nav aria-label="Main navigation"><a href="#collection">SHOP</a><a href="#about">ABOUT</a></nav>
-    <a class="bag" href="https://vysion.shop/shop" aria-label="Open store">VISIT STORE <span>↗</span></a>
-  </header>
-
-  <main>
-    <section class="runway" aria-label="Featured collection runway">
-      <div class="runway-track" data-runway-track>
-        <div class="runway-empty"><span>VYSION / COLLECTION 01</span><h1>THE RUNWAY EDIT</h1><p>Loading the collection…</p></div>
-      </div>
-      <div class="runway-shade"></div>
-      <div class="hero-copy">
-        <p class="kicker">VYSION — INDEPENDENT STREETWEAR</p>
-        <p class="edition" data-edition>COLLECTION 01 / 01</p>
-        <h1 data-hero-title>Wear your<br>own direction.</h1>
-        <p class="hero-description" data-hero-description>Pieces made for the pace you set.</p>
-        <a class="hero-cta" data-hero-link href="https://vysion.shop/shop">EXPLORE THE PIECE <span>↗</span></a>
-      </div>
-      <div class="runway-controls">
-        <button type="button" class="arrow" data-prev aria-label="Previous model">←</button>
-        <div class="dots" data-dots aria-label="Choose featured look"></div>
-        <button type="button" class="arrow" data-next aria-label="Next model">→</button>
-      </div>
-      <div class="runway-caption"><span>01</span><span>MOVE WITH INTENTION</span><span>VYSION®</span></div>
-    </section>
-
-    <section class="collection" id="collection">
-      <div class="section-top"><p class="kicker">THE CURRENT ROTATION / 001</p><p class="section-count" data-count>COLLECTION LOADING</p></div>
-      <div class="collection-heading"><h2>Wear the<br><em>point of view.</em></h2><p>Everyday essentials. A different perspective.<br>Explore the pieces in the VYSION collection.</p></div>
-      <div class="product-grid" data-product-grid><p class="loading">Loading VYSION products…</p></div>
-      <div class="collection-bottom"><span>VYSION / ALL RIGHTS RESERVED</span><a href="https://vysion.shop/shop">VIEW FULL STORE ↗</a></div>
-    </section>
-    <section class="about" id="about"><span>VYSION / 001</span><p>Independent by nature.<br><strong>Defined by movement.</strong></p><span>MADE FOR WHAT COMES NEXT.</span></section>
-  </main>
-  <script>
-const API = "/api/products";
-const STORE = "https://vysion.shop";
-const money = (amount, currency = "NGN") => {
-  try { return new Intl.NumberFormat("en-NG",{style:"currency",currency,maximumFractionDigits:0}).format(amount); }
-  catch { return currency + " " + amount; }
-};
-const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let products = [];
-let active = 0;
-let timer;
-
-function renderRunway(items) {
-  const track = document.querySelector("[data-runway-track]");
-  const dots = document.querySelector("[data-dots]");
-  const featured = items.filter(p => p.images?.[0]).slice(0, 6);
-  if (!featured.length) {
-    track.innerHTML = '<div class="runway-empty"><span>VYSION / COLLECTION 01</span><h1>Wear your own direction.</h1><p>Explore the VYSION collection.</p></div>';
-    return;
-  }
-  track.innerHTML = featured.map((p,i) => `
-    <a class="runway-slide ${i===0?"active":""}" href="${STORE}/product?slug=${encodeURIComponent(p.slug || p.id)}" aria-label="View ${safe(p.name)}">
-      <img src="${safe(p.images[0])}" alt="${safe(p.name)}" ${i===0?'fetchpriority="high"':'loading="lazy"'}>
-      <span class="slide-label">VYSION / LOOK ${String(i+1).padStart(2,"0")}</span>
-    </a>`).join("");
-  dots.innerHTML = featured.map((_,i)=>`<button class="dot ${i===0?"active":""}" type="button" aria-label="Show look ${i+1}" data-dot="${i}"></button>`).join("");
-  document.querySelector("[data-edition]").textContent = `COLLECTION 01 / ${String(featured.length).padStart(2,"0")}`;
-  const update = index => {
-    active = (index + featured.length) % featured.length;
-    track.querySelectorAll(".runway-slide").forEach((el,i)=>el.classList.toggle("active",i===active));
-    dots.querySelectorAll(".dot").forEach((el,i)=>el.classList.toggle("active",i===active));
-    document.querySelector("[data-hero-title]").innerHTML = safe(featured[active].name).replace(/\s+/g,"<br>");
-    document.querySelector("[data-hero-description]").textContent = featured[active].description || "A considered piece from the VYSION collection.";
-    document.querySelector("[data-hero-link]").href = `${STORE}/product?slug=${encodeURIComponent(featured[active].slug || featured[active].id)}`;
-  };
-  document.querySelector("[data-prev]").addEventListener("click",()=>{update(active-1);restart();});
-  document.querySelector("[data-next]").addEventListener("click",()=>{update(active+1);restart();});
-  dots.addEventListener("click",e=>{const b=e.target.closest("[data-dot]");if(b){update(Number(b.dataset.dot));restart();}});
-  const restart = () => { clearInterval(timer); timer=setInterval(()=>update(active+1),5500); };
-  update(0); restart();
+<header class="header"><a class="logo" href="#">VYSION<i>.</i></a><nav class="nav"><a href="#looks">THE RUNWAY</a><a href="#collection">SHOP</a><a href="#about">ABOUT</a></nav><div class="header-right"><a href="https://vysion.shop">VISIT STORE ↗</a><button class="menu" aria-label="Menu">☰</button></div></header>
+<main>
+<section class="intro" id="looks"><p class="eyebrow">VYSION / THE NEW ROTATION</p><h1>Try the Look.</h1><p>Explore the pieces. Find your point of view.</p></section>
+<section class="runway" aria-label="Interactive model runway"><div class="runway-window"><div class="lineup" data-lineup><div class="loading">Loading the VYSION looks…</div></div></div><div class="model-info"><strong data-look-name>THE VYSION EDIT</strong><span data-look-category>COLLECTION 01</span></div><a class="look-action" data-look-link href="https://vysion.shop">SHOP THIS LOOK <b>↗</b></a><div class="controls"><button class="control" data-prev aria-label="Previous look">←</button><div class="progress"><span data-progress></span></div><span class="look-number" data-number>01 / 01</span><button class="control" data-next aria-label="Next look">→</button></div></section>
+<section class="products" id="collection"><div class="products-head"><h2>The collection.</h2><p data-count>VYSION / NEW ARRIVALS</p></div><div class="grid" data-grid><p class="loading">Loading products…</p></div></section>
+</main>
+<footer class="footer" id="about"><strong>VYSION®</strong><span>INDEPENDENT BY NATURE. DEFINED BY MOVEMENT.</span><span>© VYSION</span></footer>
+<script>
+const STORE="https://vysion.shop",API="/api/products";let items=[],index=0,auto;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const price=(v,c="NGN")=>{try{return new Intl.NumberFormat("en-NG",{style:"currency",currency:c,maximumFractionDigits:0}).format(Number(v||0)/100)}catch{return c+" "+(Number(v||0)/100)}};
+function productUrl(p){return STORE+"/product?slug="+encodeURIComponent(p.slug||p.id||"")}
+function renderRunway(list){
+ const lineup=$("[data-lineup]");const usable=list.filter(p=>p.images&&p.images[0]).slice(0,9);
+ if(!usable.length){lineup.innerHTML='<p class="error">No product images are available yet.</p>';return}
+ items=usable;lineup.innerHTML=usable.map((p,i)=>'<a class="model" href="'+productUrl(p)+'" data-model="'+i+'" aria-label="View '+esc(p.name)+'"><img src="'+esc(p.images[0])+'" alt="'+esc(p.name)+'" loading="'+(i<4?"eager":"lazy")+'"></a>').join("");
+ const show=n=>{index=(n+items.length)%items.length;lineup.querySelectorAll(".model").forEach((el,i)=>{el.classList.toggle("is-main",i===index);el.classList.toggle("is-near",i===((index+1)%items.length)||i===((index-1+items.length)%items.length));el.classList.toggle("is-far",Math.abs(i-index)>1&&Math.abs(i-index)<items.length-1)});const p=items[index];$("[data-look-name]").textContent=p.name||"VYSION LOOK";$("[data-look-category]").textContent=p.category||"COLLECTION 01";$("[data-look-link]").href=productUrl(p);$("[data-number]").textContent=String(index+1).padStart(2,"0")+" / "+String(items.length).padStart(2,"0");$("[data-progress]").style.width=((index+1)/items.length*100)+"%";};
+ const restart=()=>{clearInterval(auto);if(items.length>1)auto=setInterval(()=>show(index+1),5200)};
+ $("[data-prev]").onclick=()=>{show(index-1);restart()};$("[data-next]").onclick=()=>{show(index+1);restart()};
+ lineup.addEventListener("click",e=>{const a=e.target.closest("[data-model]");if(a){const n=Number(a.dataset.model);if(n!==index){e.preventDefault();show(n);restart()}}});
+ show(0);restart();
 }
-function renderProducts(items) {
-  const grid = document.querySelector("[data-product-grid]");
-  document.querySelector("[data-count]").textContent = `${String(items.length).padStart(2,"0")} PIECES`;
-  if (!items.length) { grid.innerHTML='<p class="error">The VYSION collection is currently empty.</p>'; return; }
-  grid.innerHTML = items.map(p=>`
-    <a class="product-card" href="${STORE}/product?slug=${encodeURIComponent(p.slug || p.id)}">
-      <div class="product-image"><img src="${safe(p.images?.[0] || "/window.svg")}" alt="${safe(p.name)}" loading="lazy">
-        ${Number(p.stock)<1?'<span class="sold-out">SOLD OUT</span>':""}
-      </div>
-      <div class="product-meta"><span>${safe(p.name)}</span><strong>${money(Number(p.price_cents||0)/100,p.price_currency||"NGN")}</strong></div>
-      <p class="product-category">${safe(p.category || "VYSION COLLECTION")}</p>
-    </a>`).join("");
-}
-async function init() {
-  const grid = document.querySelector("[data-product-grid]");
-  try {
-    const response = await fetch(API,{headers:{Accept:"application/json"}});
-    if(!response.ok) throw new Error("Products could not be loaded.");
-    const data = await response.json();
-    if(!Array.isArray(data.products)) throw new Error("The products response was invalid.");
-    products = data.products;
-    renderRunway(products);
-    renderProducts(products);
-  } catch (error) {
-    const demoLooks = [
-      {image:"https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1800&q=85",title:"Wear your own direction.",label:"LOOK 01"},
-      {image:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=85",title:"Made to move different.",label:"LOOK 02"},
-      {image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85",title:"A new point of view.",label:"LOOK 03"}
-    ];
-    const track=document.querySelector("[data-runway-track]");
-    const dots=document.querySelector("[data-dots]");
-    track.innerHTML=demoLooks.map((p,i)=>'<div class="runway-slide '+(i===0?'active':'')+'"><img src="'+p.image+'" alt="Fashion runway look"><span class="slide-label">VYSION / '+p.label+'</span></div>').join("");
-    dots.innerHTML=demoLooks.map((_,i)=>'<button class="dot '+(i===0?'active':'')+'" type="button" aria-label="Show look '+(i+1)+'" data-dot="'+i+'"></button>').join("");
-    let current=0;
-    const show=i=>{current=(i+demoLooks.length)%demoLooks.length;track.querySelectorAll(".runway-slide").forEach((el,n)=>el.classList.toggle("active",n===current));dots.querySelectorAll(".dot").forEach((el,n)=>el.classList.toggle("active",n===current));document.querySelector("[data-hero-title]").textContent=demoLooks[current].title;document.querySelector("[data-edition]").textContent="COLLECTION 01 / 03";};
-    const restart=()=>{clearInterval(timer);timer=setInterval(()=>show(current+1),5500);};
-    document.querySelector("[data-prev]").addEventListener("click",()=>{show(current-1);restart();});
-    document.querySelector("[data-next]").addEventListener("click",()=>{show(current+1);restart();});
-    dots.addEventListener("click",e=>{const b=e.target.closest("[data-dot]");if(b){show(Number(b.dataset.dot));restart();}});
-    show(0);restart();
-    grid.innerHTML='<p class="error">Preview mode: the runway is using sample editorial photos. Your real VYSION products will load automatically when this single HTML file is served from vysion.shop.</p>';
-    document.querySelector("[data-count]").textContent="LIVE STORE PRODUCTS";
-    console.error(error);
-  }
-}
+function renderGrid(list){$("[data-count]").textContent=String(list.length).padStart(2,"0")+" PIECES / VYSION";$("[data-grid]").innerHTML=list.map(p=>'<a class="card" href="'+productUrl(p)+'"><div class="photo"><img src="'+esc(p.images?.[0]||"")+'" alt="'+esc(p.name)+'" loading="lazy"></div><div class="meta"><span>'+esc(p.name)+'</span><strong>'+price(p.price_cents,p.price_currency||"NGN")+'</strong></div><p class="category">'+esc(p.category||"VYSION COLLECTION")+'</p></a>').join("")||'<p class="error">No products to display yet.</p>'}
+async function init(){try{const r=await fetch(API,{headers:{Accept:"application/json"}});if(!r.ok)throw Error("API "+r.status);const d=await r.json();if(!Array.isArray(d.products))throw Error("Unexpected products response");renderRunway(d.products);renderGrid(d.products)}catch(e){$("[data-lineup]").innerHTML='<div class="error">The live product feed will appear when this page is opened from the VYSION store. The layout is ready for your product images.</div>';$("[data-grid]").innerHTML='<p class="error">Product preview needs the VYSION product API. Open this page from the live store environment to load your real products.</p>';console.warn(e)}}
 init();
-  </script>
+</script>
 </body>
 </html>
