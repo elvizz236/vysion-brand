@@ -219,7 +219,7 @@ async function loadSettings() {
     const result = await adminFetch("/api/admin/settings");
     settings = result.settings;
     const form = document.querySelector("[data-settings-form]");
-    for (const key of ["banner", "entryBanner", "bannerFit", "bannerHeight", "entryBannerFit", "footerText", "logo", "logoPosition", 
+    for (const key of ["banner", "entryBanner", "bannerFit", "bannerHeight", "entryBannerFit", "footerText", "logo", "logoPosition", "shopCarouselImages", 
       "socialFacebook", "socialInstagram", "socialTikTok", "socialX", "socialYouTube"]) {
       if (form.elements.namedItem(key)) form.elements.namedItem(key).value = settings[key] || "";
     }
@@ -500,6 +500,27 @@ for (const input of document.querySelectorAll("[data-product-upload]")) {
     finally { event.currentTarget.value = ""; }
   });
 }
+document.querySelector("[data-shop-carousel-upload]")?.addEventListener("change", async (event) => {
+  const input = event.currentTarget, selected = [...(input.files || [])];
+  if (!selected.length) return;
+  const field = document.querySelector("[name='shopCarouselImages']");
+  const message = document.querySelector("[data-settings-message]");
+  try {
+    const current = field.value.split(/\r?\n/).map((url) => url.trim()).filter(Boolean);
+    if (current.length + selected.length > 12) throw new Error("The runway carousel can contain up to 12 images.");
+    const urls = [];
+    for (const file of selected) {
+      const result = await adminFetch("/api/admin/upload-url", { method: "POST", body: JSON.stringify({ contentType: file.type, size: file.size }) });
+      const response = await fetch(result.signedUrl, { method: "PUT", headers: { "Content-Type": file.type }, body: file });
+      if (!response.ok) throw new Error("An image could not be uploaded. Try a smaller JPG, PNG, or WebP.");
+      urls.push(result.publicUrl);
+    }
+    field.value = [...current, ...urls].join("\n");
+    showMessage(message, urls.length + " runway image(s) uploaded. Save storefront settings to publish.", true);
+  } catch (error) { showMessage(message, error.message); }
+  finally { input.value = ""; }
+});
+
 for (const name of ["banner", "entryBanner"]) {
   const prefix = name === "banner" ? "banner" : "entryBanner";
   const form = document.querySelector("[data-settings-form]");
@@ -576,7 +597,7 @@ document.querySelector("[data-settings-form]").addEventListener("submit", async 
   const form = event.currentTarget;
   const data = new FormData(form);
   const payload = {};
-  for (const key of ["banner", "bannerFit", "bannerHeight", "entryBanner", "entryBannerFit", "footerText", "logo", "logoPosition", 
+  for (const key of ["banner", "bannerFit", "bannerHeight", "entryBanner", "entryBannerFit", "footerText", "logo", "logoPosition", "shopCarouselImages", 
     "socialFacebook", "socialInstagram", "socialTikTok", "socialX", "socialYouTube"]) {
     payload[key] = String(data.get(key) || "").trim();
   }
