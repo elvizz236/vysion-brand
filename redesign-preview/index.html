@@ -114,8 +114,24 @@ async function init() {
     renderRunway(products);
     renderProducts(products);
   } catch (error) {
-    grid.innerHTML = '<p class="error">To preview the live VYSION products, open this page from the VYSION website preview so it can connect to the store products API.</p>';
-    document.querySelector("[data-runway-track]").innerHTML = '<div class="runway-empty"><span>VYSION / COLLECTION 01</span><h1>Wear your own direction.</h1><p>Runway carousel will display your existing product photography here.</p></div>';
+    const demoLooks = [
+      {image:"https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1800&q=85",title:"Wear your own direction.",label:"LOOK 01"},
+      {image:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=85",title:"Made to move different.",label:"LOOK 02"},
+      {image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85",title:"A new point of view.",label:"LOOK 03"}
+    ];
+    const track=document.querySelector("[data-runway-track]");
+    const dots=document.querySelector("[data-dots]");
+    track.innerHTML=demoLooks.map((p,i)=>'<div class="runway-slide '+(i===0?'active':'')+'"><img src="'+p.image+'" alt="Fashion runway look"><span class="slide-label">VYSION / '+p.label+'</span></div>').join("");
+    dots.innerHTML=demoLooks.map((_,i)=>'<button class="dot '+(i===0?'active':'')+'" type="button" aria-label="Show look '+(i+1)+'" data-dot="'+i+'"></button>').join("");
+    let current=0;
+    const show=i=>{current=(i+demoLooks.length)%demoLooks.length;track.querySelectorAll(".runway-slide").forEach((el,n)=>el.classList.toggle("active",n===current));dots.querySelectorAll(".dot").forEach((el,n)=>el.classList.toggle("active",n===current));document.querySelector("[data-hero-title]").textContent=demoLooks[current].title;document.querySelector("[data-edition]").textContent="COLLECTION 01 / 03";};
+    const restart=()=>{clearInterval(timer);timer=setInterval(()=>show(current+1),5500);};
+    document.querySelector("[data-prev]").addEventListener("click",()=>{show(current-1);restart();});
+    document.querySelector("[data-next]").addEventListener("click",()=>{show(current+1);restart();});
+    dots.addEventListener("click",e=>{const b=e.target.closest("[data-dot]");if(b){show(Number(b.dataset.dot));restart();}});
+    show(0);restart();
+    grid.innerHTML='<p class="error">Preview mode: the runway is using sample editorial photos. Your real VYSION products will load automatically when this single HTML file is served from vysion.shop.</p>';
+    document.querySelector("[data-count]").textContent="LIVE STORE PRODUCTS";
     console.error(error);
   }
 }
